@@ -69,7 +69,7 @@
 <script src="../data/fr/journal.js"></script>
 <script>
 /* Aufruf: artikel-vorlage.html#<sprache>:<id>   sprache = en (Original), de, fr (Übersetzungen)
-   rg = englische Preprint-Fassung für Repositorien (ResearchGate, Zenodo): Sora Pazer als alleinige Autorin bzw. alleiniger Autor, ohne Zeitschriftenangaben */
+   rg = englische Preprint-Fassung für Repositorien (ResearchGate, Zenodo): Institut als Körperschaftsautor, ohne Zeitschriftenangaben */
 (function () {
   var J = window.JOURNAL, raw = decodeURIComponent(location.hash.slice(1));
   var m = /^(en|de|fr|rg):(.+)$/.exec(raw) || [null, "en", raw];
@@ -83,18 +83,18 @@
           vol: "Volume", issue: "Issue", pp: "pp.", oa: "Open access", refs: "References", cite: "How to cite", lic: "License, correspondence and use of AI",
           and: " and ", mon: { "April": "April", "Oktober": "October" },
           rub: { "Editorial": "Editorial", "Übersichtsarbeit": "Review", "Originalarbeit": "Original article", "Theoretischer Beitrag": "Theoretical article", "Methodenbeitrag": "Methods article", "Praxis und Lehre": "Practice and teaching", "Rezension": "Book review" },
-          licText: "Published open access under the Creative Commons Attribution 4.0 International license (CC BY 4.0). Correspondence: Editorial office, Journal of Meaning-Centered Psychology. This article was written with the assistance of generative AI and reviewed by the author, who takes full responsibility for its content.",
+          licText: "Published open access under the Creative Commons Attribution 4.0 International license (CC BY 4.0). Correspondence: Editorial office, Journal of Meaning-Centered Psychology. This article was written with the assistance of generative AI and reviewed by the Institute, which takes full responsibility for its content.",
           note: "" },
     de: { jt: "Zeitschrift für Sinnzentrierte Psychologie", pub: "Herausgegeben vom Institut für Sinnzentrierte Psychologie", inst: "Institut für Sinnzentrierte Psychologie",
           vol: "Jahrgang", issue: "Heft", pp: "S.", oa: "Open Access", refs: "Literatur", cite: "Zitiervorschlag (Originalfassung)", lic: "Lizenz, Korrespondenz und Einsatz von KI",
           and: " und ", mon: { "April": "April", "Oktober": "Oktober" }, rub: null,
-          licText: "Erscheint im offenen Zugang unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0). Korrespondenz: Redaktion der Zeitschrift. Dieser Beitrag wurde mit Unterstützung generativer KI verfasst und vom Autor geprüft, der die volle Verantwortung für den Inhalt trägt.",
+          licText: "Erscheint im offenen Zugang unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0). Korrespondenz: Redaktion der Zeitschrift. Dieser Beitrag wurde mit Unterstützung generativer KI verfasst und vom Institut geprüft, das die volle Verantwortung für den Inhalt trägt.",
           note: "Deutsche Übersetzung. Maßgeblich ist die englische Originalfassung." },
     fr: { jt: "Revue de psychologie centrée sur le sens", pub: "Publiée par l'Institut de psychologie centrée sur le sens", inst: "Institut de psychologie centrée sur le sens",
           vol: "Volume", issue: "Numéro", pp: "p.", oa: "Libre accès", refs: "Références", cite: "Citation (version originale)", lic: "Licence, correspondance et utilisation de l'IA",
           and: " et ", mon: { "April": "avril", "Oktober": "octobre" },
           rub: { "Editorial": "Éditorial", "Übersichtsarbeit": "Article de synthèse", "Originalarbeit": "Article original", "Theoretischer Beitrag": "Article théorique", "Methodenbeitrag": "Article méthodologique", "Praxis und Lehre": "Pratique et enseignement", "Rezension": "Compte rendu" },
-          licText: "Publié en libre accès sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). Correspondance : rédaction de la revue. Cet article a été rédigé avec l'aide de l'IA générative et relu par l'auteur, qui en assume l'entière responsabilité.",
+          licText: "Publié en libre accès sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). Correspondance : rédaction de la revue. Cet article a été rédigé avec l'aide de l'IA générative et relu par l'Institut, qui en assume l'entière responsabilité.",
           note: "Traduction française. La version originale anglaise fait foi." }
   }[L];
   function e(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -105,25 +105,25 @@
   var start = L === "en" && !RG ? (parseInt(String(a.seiten).split(/[–-]/)[0], 10) || 1) : 1;
   var heft = iss.jahrgang + "(" + iss.heft + "), " + iss.jahr;
   var kurz = titel.length > 70 ? titel.slice(0, 68).replace(/\s+\S*$/, "") + " …" : titel;
-  var autoren = RG ? "Sora Pazer" : a.autoren.replace(" und ", S.and);
+  var autoren = S.inst;
   var monat = (S.mon[iss.monat] || iss.monat) + " " + iss.jahr;
   if (RG) {
     S.cite = "How to cite";
     S.lic = "Status, license and use of AI";
-    S.licText = "Preprint, not peer reviewed. Made available open access under the Creative Commons Attribution 4.0 International license (CC BY 4.0). This article was written with the assistance of generative AI and reviewed by the author, who takes full responsibility for its content. Correspondence: Sora Pazer, Institute for Meaning-Centered Psychology, https://imcp-institute.org";
+    S.licText = "Preprint, not peer reviewed. Made available open access under the Creative Commons Attribution 4.0 International license (CC BY 4.0). This article was written with the assistance of generative AI and reviewed by the Institute, which takes full responsibility for its content. Correspondence: Institute for Meaning-Centered Psychology, https://imcp-institute.org";
     heft = "Preprint · " + monat;
   }
-  var cite = RG ? "Pazer, S. (" + iss.jahr + "). " + (ae.titel || a.titel) + ((ae.untertitel || a.untertitel) ? ": " + (ae.untertitel || a.untertitel) : "") + " [Preprint]. Institute for Meaning-Centered Psychology." + (a.doi ? " https://doi.org/" + a.doi : "") : (a.autorenApa || a.autoren) + " (" + iss.jahr + "). " + (ae.titel || a.titel) + ((ae.untertitel || a.untertitel) ? ": " + (ae.untertitel || a.untertitel) : "") + ". Journal of Meaning-Centered Psychology, " + iss.jahrgang + "(" + iss.heft + "), " + a.seiten + "." + (a.doi ? " https://doi.org/" + a.doi : "");
+  var cite = RG ? "Institute for Meaning-Centered Psychology. (" + iss.jahr + "). " + (ae.titel || a.titel) + ((ae.untertitel || a.untertitel) ? ": " + (ae.untertitel || a.untertitel) : "") + " [Preprint]. Institute for Meaning-Centered Psychology." + (a.doi ? " https://doi.org/" + a.doi : "") : (a.autorenApa || a.autoren) + " (" + iss.jahr + "). " + (ae.titel || a.titel) + ((ae.untertitel || a.untertitel) ? ": " + (ae.untertitel || a.untertitel) : "") + ". Journal of Meaning-Centered Psychology, " + iss.jahrgang + "(" + iss.heft + "), " + a.seiten + "." + (a.doi ? " https://doi.org/" + a.doi : "");
   var logo = '<svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="24" r="13" fill="none" stroke="#17202a" stroke-width="1.6"/><line x1="20" y1="2" x2="20" y2="37" stroke="#1d4d57" stroke-width="2"/><circle cx="20" cy="4" r="2.4" fill="#8a6a33"/></svg>';
   var style = document.createElement("style");
-  style.textContent = "@page { @top-left { content: " + q((RG ? "S. Pazer" : S.jt) + " · " + heft) + "; } @top-right { content: " + q(kurz) + "; } } @page :first { counter-increment: page " + start + "; @top-left { content: none; } @top-right { content: none; } }";
+  style.textContent = "@page { @top-left { content: " + q((RG ? S.inst : S.jt) + " · " + heft) + "; } @top-right { content: " + q(kurz) + "; } } @page :first { counter-increment: page " + start + "; @top-left { content: none; } @top-right { content: none; } }";
   document.head.appendChild(style);
   document.documentElement.lang = L;
   var h = RG ? '<header class="mast"><div class="logo">' + logo + '<div class="jt">' + S.inst + "<small>Preprint · not peer reviewed</small></div></div>" +
     '<div class="meta">' + monat + "<br>Open access · CC BY 4.0" + (a.doi ? "<br>DOI " + e(a.doi) : "") + "</div></header>" : '<header class="mast"><div class="logo">' + logo + '<div class="jt">' + S.jt + "<small>" + S.pub + "</small></div></div>" +
     '<div class="meta">' + S.vol + " " + iss.jahrgang + " · " + S.issue + " " + iss.heft + " · " + (S.mon[iss.monat] || iss.monat) + " " + iss.jahr + "<br>" + S.pp + " " + e(a.seiten) + (L === "en" ? "" : " (Original)") + " · " + S.oa + " · CC BY 4.0" + (a.doi ? "<br>DOI " + e(a.doi) : "") + "</div></header>";
   h += '<div class="rubrik">' + e(S.rub ? S.rub[a.rubrik] || a.rubrik : a.rubrik) + '</div><h1 class="titel">' + e(titel) + "</h1>" + (untertitel ? '<p class="untertitel">' + e(untertitel) + "</p>" : "");
-  h += '<div class="autoren">' + e(autoren) + '</div><div class="affil">' + S.inst + "</div>";
+  h += '<div class="autoren">' + e(autoren) + '</div>';
   if (S.note) h += '<p class="affil" style="margin-top:2mm;font-style:italic">' + S.note + "</p>";
   var absEn = '<div lang="en"><h2>Abstract</h2>' + paras(a.abstractEn) + (a.keywords ? '<p class="kw"><b>Keywords:</b> ' + e(a.keywords.join(" · ")) + "</p>" : "") + "</div>";
   var absDe = '<div lang="de"><h2>Zusammenfassung</h2>' + paras(a.abstract) + (a.schluesselwoerter ? '<p class="kw"><b>Schlüsselwörter:</b> ' + e(a.schluesselwoerter.join(" · ")) + "</p>" : "") + "</div>";

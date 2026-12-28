@@ -103,7 +103,7 @@
       rubrik: P({ de: a.rubrik, en: RUBRIK_EN[a.rubrik] || a.rubrik, fr: RUBRIK_FR[a.rubrik] || a.rubrik })
     };
   }
-  function autorenL(a) { return a.autoren.replace(" und ", P({ de: " und ", en: " and ", fr: " et " })); }
+  function autorenL() { return INST(); } // Herausgebendes Institut als Körperschaftsautor
   // Englische Originalfassung (Version of Record)
   function enTitel(a) { var e = (JEN.artikel || {})[a.id]; return e ? e.titel + (e.untertitel ? ": " + e.untertitel : "") : a.titel + (a.untertitel ? ": " + a.untertitel : ""); }
   function iss(a) { return J.ausgaben.filter(function (x) { return x.id === a.ausgabe; })[0] || {}; }
@@ -258,13 +258,13 @@
         "<li><strong>Études empiriques :</strong> mention de l'avis du comité d'éthique ; le préenregistrement est recommandé ; les données et le code d'analyse doivent, dans la mesure du possible, être librement accessibles.</li></ul>" }) + "</div>" +
       '<div class="prose"><p class="eyebrow">' + T("Begutachtung", "Peer review") + '</p><h2 style="margin-top:0">' + T("Redaktionelles Verfahren", "Editorial process") + "</h2>" +
       P({ de: "<p>Jedes Manuskript wird zunächst von der Redaktion auf thematische Passung und formale Vollständigkeit geprüft. Geeignete Beiträge werden im doppelt verblindeten Verfahren von zwei unabhängigen Gutachtenden bewertet. Die Entscheidung über Annahme, Überarbeitung oder Ablehnung trifft die Redaktion auf Grundlage der Gutachten.</p>" +
-        "<p>Die bisher erschienenen Beiträge stammen von Sora Pazer. Sie wurden redaktionell geprüft, aber nicht extern begutachtet.</p>" +
+        "<p>Die bisher erschienenen Beiträge stammen vom Institut selbst. Sie wurden redaktionell geprüft, aber nicht extern begutachtet.</p>" +
         "<p>Interessenkonflikte, Finanzierung und der Einsatz generativer KI-Werkzeuge sind bei der Einreichung offenzulegen. Alle Beiträge erscheinen im offenen Zugang unter der Lizenz CC BY 4.0.</p>",
         en: "<p>Each manuscript is first checked by the editorial office for fit and completeness. Suitable manuscripts are assessed by two independent reviewers in a double-blind process. The editors decide on acceptance, revision or rejection on the basis of the reviews.</p>" +
-        "<p>The articles published to date were written by Sora Pazer. They were checked editorially but have not undergone external peer review.</p>" +
+        "<p>The articles published to date were written by the Institute itself. They were checked editorially but have not undergone external peer review.</p>" +
         "<p>Conflicts of interest, funding and the use of generative AI tools must be disclosed at submission. All articles are published open access under the CC BY 4.0 license.</p>",
         fr: "<p>Chaque manuscrit est d'abord examiné par la rédaction quant à son adéquation thématique et à sa complétude formelle. Les manuscrits retenus sont évalués par deux experts indépendants selon une procédure en double aveugle. La rédaction décide de l'acceptation, de la révision ou du refus sur la base des expertises.</p>" +
-        "<p>Les articles parus à ce jour sont de Sora Pazer. Ils ont été vérifiés par la rédaction, mais n'ont pas fait l'objet d'une évaluation externe par les pairs.</p>" +
+        "<p>Les articles parus à ce jour sont de l'Institut lui-même. Ils ont été vérifiés par la rédaction, mais n'ont pas fait l'objet d'une évaluation externe par les pairs.</p>" +
         "<p>Les conflits d'intérêts, le financement et l'utilisation d'outils d'IA générative doivent être déclarés lors de la soumission. Tous les articles sont publiés en libre accès sous licence CC BY 4.0.</p>" }) +
       '<div class="actions"><a class="btn btn-primary" href="#einreichen">' + T("Manuskript einreichen", "Submit a manuscript") + '</a><a class="btn btn-ghost" href="vorlagen/ZSP-Manuskriptvorlage.docx" download>' + T("Manuskriptvorlage (Word)", "Manuscript template (Word)") + "</a></div></div></div></div>";
     root.innerHTML = html;
@@ -389,7 +389,7 @@
     var html = '<div class="page-head"><p class="mono muted"><a href="#journal">' + esc(jTitel()) + "</a> · " + esc(issueLabel(i)) + " · " + pg() + esc(a.seiten) + (a.doi ? " · DOI " + doiLink(a) : "") + "</p>" +
       '<span class="tag">' + esc(x.rubrik) + "</span><h1>" + esc(x.titel) + "</h1>" +
       (x.untertitel ? '<p class="lead">' + esc(x.untertitel) + "</p>" : "") +
-      '<p class="muted">' + esc(autoren) + '<br><span class="small">' + esc(INST()) + "</span></p>" +
+      '<p class="muted">' + esc(autoren) + "</p>" +
       (L !== "en" ? '<p class="small muted lang-note">' + P({ de: "Deutsche Übersetzung. Maßgeblich ist die englische Originalfassung.", fr: "Traduction française. La version originale anglaise fait foi." }) + "</p>" : "") +
       '<div class="actions"><a class="btn btn-primary" href="' + pdfOf(a) + '" download>' + T("PDF herunterladen", "Download PDF") + '</a><a class="btn btn-ghost" href="' + pdfOf(a) + '" target="_blank" rel="noopener">' + T("PDF ansehen", "View PDF") + "</a>" +
       (L !== "en" ? '<a class="btn btn-ghost" href="' + pdfOf(a, "en") + '" download>' + P({ de: "Englisches Original (PDF)", fr: "Original anglais (PDF)" }) + "</a>" : "") + "</div></div>";
@@ -408,7 +408,7 @@
     if (a.literatur && a.literatur.length) {
       html += "<h2>" + T("Literatur", "References") + '</h2><ul class="refs">' + a.literatur.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
     }
-    html += '<h2>' + T("Erklärung zum Einsatz generativer KI", "Statement on the use of generative AI") + "</h2><p>" + T("Dieser Beitrag wurde mit Unterstützung generativer KI verfasst und vom Autor geprüft und verantwortet. Die englische Fassung ist das Original; die deutsche und die französische Fassung sind Übersetzungen.", "This article was written with the assistance of generative AI and was reviewed by the author, who takes full responsibility for its content. The English version is the original; the German and French versions are translations.") + "</p>";
+    html += '<h2>' + T("Erklärung zum Einsatz generativer KI", "Statement on the use of generative AI") + "</h2><p>" + T("Dieser Beitrag wurde mit Unterstützung generativer KI verfasst und vom Institut geprüft und verantwortet. Die englische Fassung ist das Original; die deutsche und die französische Fassung sind Übersetzungen.", "This article was written with the assistance of generative AI and was reviewed by the Institute, which takes full responsibility for its content. The English version is the original; the German and French versions are translations.") + "</p>";
     html += '</div><aside class="article-aside"><a class="pdf-card" href="' + pdfOf(a) + '" download><span class="pdf-ico" aria-hidden="true">PDF</span><span><strong>' + T("Beitrag als PDF", "Article as PDF") + '</strong><br><span class="small muted">' + (L === "en" ? "Typeset original, pp. " + esc(a.seiten) : T("Satzfassung der deutschen Übersetzung", "Typeset translation")) + "</span></span></a>" +
       '<div class="panel"><p class="eyebrow">' + T("Zitiervorschlag", "How to cite") + '</p><div class="cite-box" id="cite-text">' + esc(apa(a)) + '</div><button type="button" class="btn btn-ghost" id="cite-copy">' + T("Zitation kopieren", "Copy citation") + "</button></div>" +
       '<div class="panel"><p class="eyebrow">' + T("Angaben", "Details") + '</p><dl class="facts"><div><dt>' + T("Rubrik", "Article type") + "</dt><dd>" + esc(x.rubrik) + "</dd></div><div><dt>" + T("Heft", "Issue") + "</dt><dd>" + esc(i.heft + "/" + i.jahr) + "</dd></div><div><dt>" + T("Seiten", "Pages") + "</dt><dd>" + esc(a.seiten) + "</dd></div><div><dt>" + T("Lizenz", "License") + "</dt><dd>CC BY 4.0</dd></div>" + (a.doi ? "<div><dt>DOI</dt><dd>" + doiLink(a) + "</dd></div>" : "") + "</dl></div>" +
@@ -546,7 +546,7 @@
 
   /* ---------- Hilfen ---------- */
   function aiNote() {
-    return '<p class="ai-note">' + T("Mit Unterstützung generativer KI verfasst und vom Autor geprüft. Originalsprache ist Englisch; die deutsche und die französische Fassung sind Übersetzungen.", "Written with the assistance of generative AI and reviewed by the author. English is the original language; the German and French versions are translations.") + "</p>";
+    return '<p class="ai-note">' + T("Mit Unterstützung generativer KI verfasst und vom Institut geprüft. Originalsprache ist Englisch; die deutsche und die französische Fassung sind Übersetzungen.", "Written with the assistance of generative AI and reviewed by the Institute. English is the original language; the German and French versions are translations.") + "</p>";
   }
   function copyText(text, btn, selectEl) {
     var done = function () { var o = btn.textContent; btn.textContent = T("Kopiert", "Copied"); setTimeout(function () { btn.textContent = o; }, 1800); };
