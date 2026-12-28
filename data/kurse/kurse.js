@@ -6,8 +6,6 @@ window.KURSE = [
     zertifikatTitel: "Logotherapeutische Beratung und Begleitung",
     art: "Zertifikatskurs",
     ue: 160,
-    preis: 1490,
-    raten: "oder 10 Monatsraten à 155 €",
     empfohleneDauer: "6 bis 9 Monate bei 4 bis 6 Stunden pro Woche",
     zielgruppe: "Fachkräfte aus Psychologie, Medizin, Sozialer Arbeit, Pädagogik, Pflege und Seelsorge",
     text: "Der Kurs vermittelt Theorie, Menschenbild und Methodik der Logotherapie nach Viktor E. Frankl und ihre Weiterentwicklungen. Sie lernen, Menschen in Sinn- und Lebenskrisen fachkundig zu begleiten, logotherapeutische Gesprächsführung sicher anzuwenden, die Forschungslage kritisch einzuordnen und die Grenzen der Beratung gegenüber der Heilbehandlung zu erkennen.",
@@ -22,8 +20,6 @@ window.KURSE = [
     zertifikatTitel: "Psychologische Beratung",
     art: "Zertifikatskurs",
     ue: 120,
-    preis: 1190,
-    raten: "oder 8 Monatsraten à 155 €",
     empfohleneDauer: "4 bis 6 Monate bei 4 bis 6 Stunden pro Woche",
     zielgruppe: "Fachkräfte aus sozialen, pädagogischen, pflegerischen und personalbezogenen Berufen",
     text: "Eine fundierte Qualifizierung für die Beratung von Menschen in Belastungs- und Entscheidungssituationen. Der Schwerpunkt liegt auf psychologischem Grundlagenwissen, evidenzbasierter Gesprächsführung, Krisenintervention und der sicheren Abgrenzung zur Psychotherapie.",
@@ -38,8 +34,6 @@ window.KURSE = [
     zertifikatTitel: "Einführung in die Logotherapie",
     art: "Grundkurs",
     ue: 24,
-    preis: 290,
-    raten: "",
     empfohleneDauer: "3 bis 6 Wochen bei 3 bis 4 Stunden pro Woche",
     zielgruppe: "Interessierte und Fachkräfte ohne Vorkenntnisse",
     text: "Ein kompakter, wissenschaftlich fundierter Einstieg in das Denken Viktor E. Frankls: Menschenbild, Sinn- und Wertlehre und die zentralen Methoden der Logotherapie. Der Grundkurs eignet sich auch, um eine Teilnahme am Zertifikatskurs zu prüfen.",
@@ -48,8 +42,3 @@ window.KURSE = [
     bestehen: 0.7
   }
 ];
-
-/* Gutscheincodes: Groß- und Kleinschreibung wird ignoriert. rabatt 1 = kostenfrei. */
-window.GUTSCHEINE = {
-  "JESUS": { rabatt: 1, kurse: ["logo", "berater", "grundkurs"], text: "Gutschein für den kostenfreien Zugang" }
-};

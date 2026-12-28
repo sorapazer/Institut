@@ -41,12 +41,7 @@
   }
   function minutes(k) { return lessonsOf(k).reduce(function (s, x) { return s + (x.lektion.dauer || 0); }, 0); }
   function stepCount(k) { return lessonsOf(k).reduce(function (s, x) { return s + x.lektion.schritte.length; }, 0); }
-  function euro(n) { return I.lang === "en" ? "€" + n.toLocaleString("en-GB") : n.toLocaleString(I.locale()) + " €"; }
   function hours(min) { var h = Math.round(min / 6) / 10; return h.toLocaleString(I.locale()) + T(" Std.", " hrs"); }
-  function weg(w) {
-    if (I.lang === "de") return w;
-    return (I.lang === "fr" ? { "Gutschein, kostenfrei": "bon, gratuit", "Gutschein": "bon" } : { "Gutschein, kostenfrei": "voucher, free of charge", "Gutschein": "voucher" })[w] || w;
-  }
   function fmtDate(iso, fallback) {
     if (!iso) return fallback || "";
     return new Date(iso + "T12:00:00").toLocaleDateString(I.locale(), { day: "numeric", month: "long", year: "numeric" });
@@ -64,7 +59,8 @@
     return mem;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
-  function hasAccess(k) { return !!load().zugang[k.id]; }
+  // Alle Kurse sind kostenlos und ohne Anmeldung zugänglich
+  function hasAccess() { return true; }
   function isPreview(k, lid) { var all = lessonsOf(k); return all.length && all[0].lektion.id === lid; }
   function lessonDone(k, lid) { return !!load().lektionen[k.id + ":" + lid]; }
   function progress(k) {
@@ -133,19 +129,17 @@
         "<div><dt>" + T("Reine Lernzeit in Lektionen", "Study time in lessons") + "</dt><dd>" + hours(minutes(k)) + " · " + stepCount(k) + T(" Lernschritte", " learning steps") + "</dd></div>" +
         "<div><dt>" + T("Empfohlene Dauer", "Recommended duration") + "</dt><dd>" + esc(k.empfohleneDauer) + "</dd></div>" +
         "<div><dt>" + T("Zielgruppe", "Target group") + "</dt><dd>" + esc(k.zielgruppe) + "</dd></div>" +
-        "<div><dt>" + T("Gebühr", "Fee") + "</dt><dd>" + euro(k.preis) + (k.raten ? " " + esc(k.raten) : "") + "</dd></div></dl>" +
-        (own ? "<div>" + bar(p, T("Fortschritt", "Progress")) + '<p class="small muted" style="margin-top:6px">' + Math.round(p * 100) + T(" % abgeschlossen", " % completed") + (cert ? T(" · Zertifikat erworben", " · certificate earned") : "") + "</p></div>" : "") +
-        '<a class="btn btn-primary" href="#kurs-' + k.id + '">' + (own ? T("Weiterlernen", "Continue learning") : T("Kurs ansehen und buchen", "View and book course")) + "</a>" +
-        (own ? "" : '<a class="btn btn-ghost" href="#lektion-' + k.id + "-" + (ls[0] ? ls[0].lektion.id : "") + '">' + T("Erste Lektion kostenlos testen", "Try the first lesson for free") + "</a>") +
+        "<div><dt>" + T("Gebühr", "Fee") + "</dt><dd>" + T("kostenlos", "free of charge") + "</dd></div></dl>" +
+        (p ? "<div>" + bar(p, T("Fortschritt", "Progress")) + '<p class="small muted" style="margin-top:6px">' + Math.round(p * 100) + T(" % abgeschlossen", " % completed") + (cert ? T(" · Zertifikat erworben", " · certificate earned") : "") + "</p></div>" : "") +
+        '<a class="btn btn-primary" href="#kurs-' + k.id + '">' + (p ? T("Weiterlernen", "Continue learning") : T("Kurs kostenlos starten", "Start course for free")) + "</a>" +
         "</aside></article>";
     }).join("");
   }
 
   /* ---------- Lernbereich ---------- */
   function renderLernbereich() {
-    var own = KURSE.filter(hasAccess);
     var html = '<header class="page-head"><p class="eyebrow">' + T("Online-Akademie", "Online Academy") + "</p><h1>" + T("Mein Lernbereich", "My learning") + "</h1>" +
-      '<p class="lead">' + (own.length ? T("Ihre freigeschalteten Kurse, Ihr Fortschritt und Ihre Zertifikate.", "Your unlocked courses, your progress and your certificates.") : T("Sie haben noch keinen Kurs freigeschaltet. Wählen Sie einen Kurs, buchen Sie ihn oder lösen Sie einen Gutscheincode ein.", "You have not unlocked a course yet. Choose a course, book it or redeem a voucher code.")) + "</p></header>";
+      '<p class="lead">' + T("Ihre Kurse, Ihr Fortschritt und Ihre Zertifikate. Alle Kurse sind kostenlos.", "Your courses, your progress and your certificates. All courses are free of charge.") + "</p></header>";
     html += '<div class="ak-dash">';
     KURSE.map(kv).forEach(function (k) {
       var o = hasAccess(k), p = progress(k), n = nextLesson(k), c = load().zertifikate[k.id], ex = load().pruefung[k.id];
@@ -197,58 +191,12 @@
     if (own) {
       html += '<div class="panel"><p class="eyebrow">' + T("Ihr Fortschritt", "Your progress") + "</p>" + bar(p, T("Fortschritt", "Progress")) + '<p class="small">' + Math.round(p * 100) + " % · " + all.filter(function (x) { return lessonDone(k, x.lektion.id); }).length + T(" von ", " of ") + all.length + T(" Lektionen", " lessons") + "</p>" +
         (n ? '<a class="btn btn-primary" href="#lektion-' + k.id + "-" + n.lektion.id + '">' + (p ? T("Weiterlernen", "Continue learning") : T("Kurs beginnen", "Start course")) + "</a>" : '<a class="btn btn-primary" href="#pruefung-' + k.id + '">' + T("Zur Prüfung", "Go to the exam") + "</a>") +
-        '<p class="small muted">' + T("Freigeschaltet am ", "Unlocked on ") + esc(fmtDate(load().zugang[k.id].iso, load().zugang[k.id].datum)) + (load().zugang[k.id].weg ? " · " + esc(weg(load().zugang[k.id].weg)) : "") + "</p></div>";
-    } else {
-      html += '<div class="panel ak-buy"><p class="eyebrow">' + T("Kurs freischalten", "Unlock course") + '</p><p class="ak-price">' + euro(k.preis) + "</p>" + (k.raten ? '<p class="small muted">' + esc(k.raten) + "</p>" : "") +
-        '<ul class="ak-incl small"><li>' + all.length + T(" interaktive Lektionen in ", " interactive lessons in ") + mods.length + T(" Modulen", " modules") + "</li><li>" + stepCount(k) + T(" Lernschritte mit Übungen, Fällen und Gesprächssimulationen", " learning steps with exercises, cases and conversation simulations") + "</li><li>" + T("Abschlussprüfung mit beliebig vielen Versuchen", "Final exam with unlimited attempts") + "</li><li>" + T("Zertifikat des Instituts mit Zertifikatsnummer", "Institute certificate with certificate number") + "</li><li>" + T("Unbegrenzter Zugang", "Unlimited access") + "</li></ul>" +
-        '<form id="ak-code-form" class="ak-code"><label for="ak-code">' + T("Gutschein- oder Freischaltcode", "Voucher or activation code") + '</label><div class="ak-code-row"><input id="ak-code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-primary" type="submit">' + T("Einlösen", "Redeem") + '</button></div><p class="small" id="ak-code-msg" aria-live="polite"></p></form>' +
-        '<button type="button" class="btn btn-ghost" id="ak-book-open">' + T("Kurs kostenpflichtig buchen", "Book course (paid)") + "</button>" +
-        '<form id="ak-book" class="ak-book" hidden novalidate>' +
-        '<div class="field"><label for="b-name">' + T("Vor- und Nachname", "Full name") + '</label><input id="b-name" autocomplete="name"></div>' +
-        '<div class="field"><label for="b-mail">' + T("E-Mail", "Email") + '</label><input id="b-mail" type="email" autocomplete="email"></div>' +
-        '<div class="field"><label for="b-adr">' + T("Rechnungsanschrift", "Billing address") + '</label><textarea id="b-adr" rows="3" autocomplete="street-address"></textarea></div>' +
-        '<div class="field"><label for="b-zahl">' + T("Zahlungsweise", "Payment method") + '</label><select id="b-zahl"><option>' + T("Einmalzahlung ", "Single payment ") + euro(k.preis) + "</option>" + (k.raten ? "<option>" + T("Ratenzahlung", "Installments") + " (" + esc(k.raten.replace(/^(oder|or) /, "")) + ")</option>" : "") + "</select></div>" +
-        '<label class="check"><input type="checkbox" id="b-agb"> <span>' + T("Ich habe den rechtlichen Rahmen zur Kenntnis genommen: Das Zertifikat berechtigt nicht zur Ausübung der Heilkunde.", "I acknowledge the legal framework: the certificate does not entitle me to practice medicine or psychotherapy.") + "</span></label>" +
-        '<p class="error" id="b-err" hidden></p><button class="btn btn-primary" type="submit">' + T("Buchungsanfrage erstellen", "Create booking request") + "</button>" +
-        '<div id="b-out" hidden><p class="small">' + (ISP.KONTAKT ? T("Senden Sie diesen Text an ", "Send this text to ") + '<strong class="mono">' + esc(ISP.KONTAKT) + "</strong>. " : T("Senden Sie diesen Text an die Geschäftsstelle des Instituts. ", "Send this text to the institute's office. ")) + T("Sie erhalten eine Rechnung und nach Zahlungseingang Ihren persönlichen Freischaltcode.", "You will receive an invoice and, after payment, your personal activation code.") + '</p><pre class="result" id="b-text"></pre><button type="button" class="btn btn-ghost" id="b-copy">' + T("Text kopieren", "Copy text") + "</button></div></form>" +
-        "</div>";
-      if (all[0]) html += '<div class="panel"><p class="eyebrow">' + T("Probelektion", "Trial lesson") + "</p><p>" + esc(all[0].lektion.titel) + '</p><a class="btn btn-ghost" href="#lektion-' + k.id + "-" + all[0].lektion.id + '">' + T("Kostenlos testen", "Try for free") + "</a></div>";
+        '<p class="small muted">' + T("Kostenlos und ohne Anmeldung zugänglich", "Free of charge, no registration required") + "</p></div>";
     }
     html += '<div class="panel"><p class="eyebrow">' + T("Auf einen Blick", "At a glance") + '</p><dl class="facts"><div><dt>' + T("Umfang", "Scope") + "</dt><dd>" + k.ue + T(" Unterrichtseinheiten", " teaching units") + "</dd></div><div><dt>" + T("Lernzeit in Lektionen", "Study time in lessons") + "</dt><dd>" + hours(minutes(k)) + "</dd></div><div><dt>" + T("Empfohlene Dauer", "Recommended duration") + "</dt><dd>" + esc(k.empfohleneDauer) + "</dd></div><div><dt>" + T("Abschluss", "Qualification") + "</dt><dd>" + T("Zertifikat des Instituts", "Institute certificate") + "</dd></div></dl></div>" + ISP.aiNote();
     html += "</aside></div>";
     show(html);
 
-    if (!own) {
-      $("#ak-code-form").addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var code = $("#ak-code").value.trim().toUpperCase(), msg = $("#ak-code-msg");
-        var g = (window.GUTSCHEINE || {})[code];
-        if (!code) { msg.className = "small error"; msg.textContent = T("Bitte geben Sie einen Code ein.", "Please enter a code."); return; }
-        if (!g || g.kurse.indexOf(k.id) < 0) { msg.className = "small error"; msg.textContent = T("Dieser Code ist für diesen Kurs nicht gültig. Bitte prüfen Sie die Schreibweise.", "This code is not valid for this course. Please check the spelling."); return; }
-        load().zugang[k.id] = { datum: new Date().toLocaleDateString("de-DE"), iso: new Date().toISOString().slice(0, 10), weg: g.rabatt >= 1 ? "Gutschein, kostenfrei" : "Gutschein" };
-        save();
-        msg.className = "small ak-ok"; msg.textContent = T("Gutschein eingelöst. Der Kurs ist freigeschaltet.", "Voucher redeemed. The course is now unlocked.");
-        setTimeout(function () { renderKurs(k); }, 700);
-      });
-      $("#ak-book-open").addEventListener("click", function () { $("#ak-book").hidden = false; this.hidden = true; $("#b-name").focus(); });
-      $("#ak-book").addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var e = [], name = $("#b-name").value.trim(), mail = $("#b-mail").value.trim(), adr = $("#b-adr").value.trim();
-        if (!name) e.push(T("Bitte geben Sie Ihren Namen an.", "Please enter your name."));
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) e.push(T("Bitte geben Sie eine gültige E-Mail-Adresse an.", "Please enter a valid email address."));
-        if (!adr) e.push(T("Bitte geben Sie Ihre Rechnungsanschrift an.", "Please enter your billing address."));
-        if (!$("#b-agb").checked) e.push(T("Bitte bestätigen Sie den Hinweis zum rechtlichen Rahmen.", "Please confirm the legal notice."));
-        $("#b-err").hidden = !e.length; $("#b-err").textContent = e.join(" ");
-        if (e.length) return;
-        $("#b-text").textContent = I.lang === "fr"
-          ? "Objet : Réservation d'un cours en ligne – " + k.titel + "\n\nJe réserve par la présente, de manière ferme, le cours en ligne « " + k.titel + " ».\n\nNom : " + name + "\nCourriel : " + mail + "\nAdresse de facturation :\n" + adr + "\nMode de paiement : " + $("#b-zahl").value + "\n\nJe prends acte que le certificat n'autorise pas l'exercice de la médecine ni de la psychothérapie.\n\nCordialement,\n" + name
-          : I.lang === "en"
-          ? "Subject: Online course booking – " + k.titel + "\n\nI hereby make a binding booking for the online course “" + k.titel + "”.\n\nName: " + name + "\nEmail: " + mail + "\nBilling address:\n" + adr + "\nPayment method: " + $("#b-zahl").value + "\n\nI acknowledge that the certificate does not entitle me to practice medicine or psychotherapy.\n\nKind regards,\n" + name
-          : "Betreff: Buchung Online-Kurs – " + k.titel + "\n\nHiermit buche ich verbindlich den Online-Kurs „" + k.titel + "“.\n\nName: " + name + "\nE-Mail: " + mail + "\nRechnungsanschrift:\n" + adr + "\nZahlungsweise: " + $("#b-zahl").value + "\n\nDen Hinweis, dass das Zertifikat nicht zur Ausübung der Heilkunde berechtigt, habe ich zur Kenntnis genommen.\n\nMit freundlichen Grüßen\n" + name;
-        $("#b-out").hidden = false;
-      });
-      $("#b-copy").addEventListener("click", function () { ISP.copyText($("#b-text").textContent, this, $("#b-text")); });
-    }
   }
 
   /* ---------- Lektionsspieler ---------- */

@@ -17,4 +17,4 @@ Die Seite wird über GitHub Pages aus dem Branch `main` (Ordner `/`) ausgeliefer
 ## Anpassen
 - Sprachen: Englisch (Original), Deutsch und Französisch. Statische Texte stehen in `index.html` als `data-lang="en|de|fr"`, Oberflächentexte in `js/app.js`/`js/akademie.js` (Französisch über `js/i18n-fr.js`), Inhalte in `data/` (Deutsch), `data/en/` und `data/fr/`.
 - Kontaktadresse: `KONTAKT` oben in `js/app.js`
-- Preise und Gutscheincodes: `data/kurse/kurse.js`
+- Kurse (kostenlos, ohne Freischaltung): `data/kurse/kurse.js`
