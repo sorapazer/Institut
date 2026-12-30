@@ -187,3 +187,114 @@ main { padding-block: 0 0; }
 .page-head .journal-mast, .page-head > .journal-mast { max-width: none; }
 .ak-card .btn, .ak-course-side .btn { border-radius: 14px; }
 .page-head:has(.journal-mast)::after { display: none; }
+
+/* ============ Stufe 2: Unterseiten ============ */
+#view-institut, #view-logotherapie { --sec: var(--ring1); --sec-ink: var(--accent); }
+#view-verfahren, #view-lexikon { --sec: var(--ring2); --sec-ink: var(--brass); }
+#view-journal { --sec: var(--dot); --sec-ink: #B4511F; }
+#view-weiterbildung, #view-akademie { --sec: var(--ring3); --sec-ink: #96640A; }
+:root[data-theme="dark"] #view-journal { --sec-ink: #F5955F; }
+:root[data-theme="dark"] #view-weiterbildung, :root[data-theme="dark"] #view-akademie { --sec-ink: #F2B855; }
+::selection { background: color-mix(in srgb, var(--ring3) 45%, transparent); }
+[id] { scroll-margin-top: calc(var(--hdr, 72px) + 24px); }
+
+.view.active { animation: hx-in .45s ease both; }
+@keyframes hx-in { from { opacity: 0; transform: translateY(14px); } }
+.hx-pre { opacity: 0; transform: translateY(26px); }
+.hx-shown { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+
+/* Seitenkopf als helles Band über die ganze Breite */
+.page-head { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); border-bottom: 0; }
+.page-head::before { content: ""; position: absolute; left: 0; bottom: 0; width: 132px; height: 5px; border-radius: 5px; background: linear-gradient(90deg, var(--ring1) 0 33.3%, var(--ring2) 33.3% 66.6%, var(--ring3) 66.6%); }
+.page-head .eyebrow, .page-head .eyebrow a { color: var(--sec-ink, var(--brass)); }
+.page-head .lead { font-family: var(--sans); font-size: clamp(1.08rem, 1.4vw, 1.25rem); color: var(--ink-soft); }
+
+/* Inhaltsverzeichnis und Lesetext */
+.toc { gap: 2px; top: calc(var(--hdr, 72px) + 28px); border-left: 2px solid var(--line); }
+.toc a { padding: 7px 14px; margin-left: -2px; border-left: 2px solid transparent; transition: color .2s, border-color .2s; }
+.toc a:hover, .toc a.is-current { color: var(--ink); border-left-color: var(--sec, var(--accent)); }
+.toc a.is-current { font-weight: 600; }
+@media (max-width: 900px) {
+  .toc { border-left: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { margin: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .toc a:hover, .toc a.is-current { border-color: var(--sec, var(--accent)); }
+}
+.prose h2 { margin-top: 1.8em; }
+.prose h2::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--sec, var(--ring1)); margin-bottom: 16px; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { color: var(--ink); }
+.callout { border-left: 5px solid var(--amber); background: var(--surface); padding: 20px 24px; }
+.dimensions { overflow: hidden; }
+.dimensions > div:nth-child(1) { border-top: 5px solid var(--ring1); }
+.dimensions > div:nth-child(2) { border-top: 5px solid var(--ring2); }
+.dimensions > div:nth-child(3) { border-top: 5px solid var(--ring3); }
+th { background: var(--accent-soft); color: var(--ink); }
+
+/* Karten */
+.method, .program, .ak-card, .pdf-card { transition: transform .25s, box-shadow .25s, border-color .25s; }
+.method:hover, .program:hover, .ak-card:not(.is-locked):hover { transform: translateY(-4px); box-shadow: 0 22px 40px -30px rgba(15, 63, 70, .65); }
+.method { border-top: 4px solid var(--ring2); padding: 26px; }
+.status { border-radius: 999px; padding: 3px 12px; }
+.pdf-link { border-radius: 999px; padding: 6px 11px; }
+
+/* Zeitschrift */
+.issue { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(18px, 3vw, 30px); margin-bottom: 22px; grid-template-columns: 230px minmax(0, 1fr); }
+.issue-meta { background: var(--deep); color: #fff; border-radius: 16px; padding: 24px 22px; align-self: start; gap: 8px; }
+.issue-meta::before { content: ""; width: 44px; height: 44px; margin-bottom: 10px; background: url("../logo-light.svg") center / contain no-repeat; }
+.issue-meta .muted { color: #BFD9DB; }
+.issue-meta .pdf-link { color: #fff; border-color: rgba(255, 255, 255, .45); margin-top: 12px; }
+.issue-meta .pdf-link:hover { background: #fff; color: #0F3F46; }
+.toc-list li { transition: background .2s; }
+@media (max-width: 760px) { .issue { grid-template-columns: 1fr; } }
+.abstract { border-left: 5px solid var(--sec, var(--accent)); border-radius: 0 var(--radius) var(--radius) 0; }
+
+/* Lexikon */
+.search { border-color: var(--line); border-radius: 14px; box-shadow: 0 12px 30px -24px rgba(15, 63, 70, .6); }
+.search input { border-radius: 14px; }
+.az { gap: 4px; }
+.az button { border-radius: 50%; }
+.az button[aria-pressed="true"] { background: var(--deep); color: #fff; }
+.lex-list { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.lex-list li button { padding: 12px 18px; }
+.lex-list li button:hover { background: var(--paper); }
+.lex-list li button[aria-current="true"] { box-shadow: inset 4px 0 0 var(--ring2); }
+.lex-letter { padding-inline: 18px; }
+.lex-layout .lex-entry { background: var(--surface); border: 1px solid var(--line); padding: clamp(22px, 3vw, 40px); }
+
+/* Weiterbildung und Lernbereich */
+.ak-how { border-top: 0; gap: 16px; }
+.ak-how > div, .ak-how > div + div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.ak-how .num { font: 500 1.7rem/1 var(--serif); color: var(--sec-ink, var(--brass)); }
+@media (max-width: 860px) { .ak-how { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .ak-how { grid-template-columns: 1fr; } }
+.program { border-radius: 24px; overflow: hidden; }
+.program > aside { background: var(--accent-soft); border-radius: 0; }
+.ak-bar span { background: linear-gradient(90deg, var(--ring1), var(--ring2)); }
+.ak-course-side { top: calc(var(--hdr, 72px) + 24px); }
+summary::after { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); flex: none; }
+.notice { border-color: var(--line); border-left: 5px solid var(--amber); }
+
+/* Lesefortschritt und Sprung nach oben */
+.hx-progress { position: fixed; left: 0; top: 0; z-index: 40; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--ring1), var(--ring2), var(--ring3), var(--dot)); pointer-events: none; }
+.hx-top { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 30; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--deep); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 14px 30px -14px rgba(15, 63, 70, .8); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .3s, transform .3s, visibility .3s; }
+.hx-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.hx-top:hover { background: var(--accent); }
+:root[data-theme="dark"] .hx-top { background: var(--accent); color: #062024; }
+.hx-top svg { width: 22px; height: 22px; }
+
+/* Menü auf dem Handy */
+@media (max-width: 1100px) {
+  .nav.open { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 8px 18px 16px; margin-bottom: 10px; box-shadow: 0 24px 50px -30px rgba(15, 63, 70, .7); }
+  .nav.open a:not(.nav-cta) { padding: 13px 0; }
+}
+
+/* Lange Wörter (vor allem im Deutschen) brechen auf schmalen Bildschirmen um */
+.hx-know-grid > *, .hx-journal-text, .hx-hero-in > *, .hx-pin-in > * { min-width: 0; }
+h1, h2, h3, .toc-list a.t, .lead { overflow-wrap: break-word; }
+@media (max-width: 700px) { h1, h2, h3, .toc-list a.t { -webkit-hyphens: auto; hyphens: auto; } h1 { font-size: clamp(2rem, 9vw, 2.6rem); } .hx-text h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); } }
+@media (max-width: 900px) { .hx-know-grid, .hx-hero-in, .hx-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .hx-journal { grid-template-columns: minmax(0, 1fr); } }
+.hx-lex, .hx-journal-text, .hx-text, .hx-pin-text { grid-template-columns: minmax(0, 1fr); }
+.lex-entry, .lex-entry .text { grid-template-columns: minmax(0, 1fr); }
+p, li, dd, .kurz { overflow-wrap: anywhere; } .lex-entry .kurz, .lex-entry .text { -webkit-hyphens: auto; hyphens: auto; }
+.journal-mast > div:first-child { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
