@@ -125,4 +125,26 @@
   window.addEventListener("hashchange", later);
   if (window.I18N) window.I18N.onChange(function () { topLabel(); later(); });
   later();
+
+  /* ---------- Bewegte Ringform in jedem Seitenkopf ---------- */
+  function ringSvg(r, cls) {
+    var c = 2 * Math.PI * r, gap = c * 75 / 360;
+    return '<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="' + cls + '" cx="100" cy="100" r="' + r + '" fill="none" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + (c - gap).toFixed(1) + " " + gap.toFixed(1) + '"/></svg>';
+  }
+  var ORB = '<div class="hx-tilt t1">' + ringSvg(80, "mk1") + '</div><div class="hx-tilt t2">' + ringSvg(56, "mk2") + '</div><div class="hx-tilt t3">' + ringSvg(32, "mk3") + '</div><div class="hx-orb-dot"></div>';
+  function decorate() {
+    Array.prototype.forEach.call(document.querySelectorAll(".page-head"), function (h) {
+      if (h.querySelector(".ph-orb")) return;
+      var o = document.createElement("div"); o.className = "ph-orb"; o.setAttribute("aria-hidden", "true"); o.innerHTML = ORB;
+      h.appendChild(o);
+    });
+  }
+  decorate();
+  if ("MutationObserver" in window) {
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return; pending = true;
+      window.setTimeout(function () { pending = false; decorate(); scanReveal(); }, 30);
+    }).observe(document.getElementById("main"), { childList: true, subtree: true });
+  }
 })();
