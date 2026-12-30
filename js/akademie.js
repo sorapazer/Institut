@@ -208,14 +208,21 @@
     if (!hasAccess(k) && !isPreview(k, lid)) { renderKurs(k); return true; }
     k = kv(k);
     var l = f.item.lektion, m = f.item.modul;
+    var seq = buildSeq(l);
     var startAt = 0;
     var pos = load().position[k.id + ":" + lid];
-    if (pos && !lessonDone(k, lid) && pos < l.schritte.length) startAt = pos;
-    player = { k: k, l: l, m: m, f: f, i: startAt, max: startAt, first: 0, graded: 0, done: {} };
+    if (pos && !lessonDone(k, lid) && pos < seq.length) startAt = pos;
+    player = { k: k, l: l, m: m, f: f, seq: seq, i: startAt, max: startAt, first: 0, graded: 0, done: {} };
+    var nRead = seq.filter(function (x) { return x.typ === "lesen"; }).length, nEx = seq.length - nRead;
     for (var s = 0; s < startAt; s++) player.done[s] = true;
     show('<div class="ak-player">' +
-      '<div class="ak-top"><a href="#kurs-' + k.id + '" class="small">← ' + esc(k.titel) + '</a><span class="mono muted small">' + T("Modul ", "Module ") + esc(m.id) + T(" · Lektion ", " · Lesson ") + (m.lektionen.indexOf(l) + 1) + T(" von ", " of ") + m.lektionen.length + "</span></div>" +
+      '<header class="page-head ak-lhead">' +
+      '<p class="eyebrow"><a href="#kurs-' + k.id + '">← ' + esc(k.titel) + "</a> · " + T("Modul ", "Module ") + esc(m.id) + T(" · Lektion ", " · Lesson ") + (m.lektionen.indexOf(l) + 1) + T(" von ", " of ") + m.lektionen.length + "</p>" +
       '<h1 class="ak-ltitle">' + esc(l.titel) + "</h1>" +
+      '<p class="rd-meta"><span>' + nRead + " " + P({ en: nRead === 1 ? "reading page" : "reading pages", de: nRead === 1 ? "Leseseite" : "Leseseiten", fr: nRead === 1 ? "page de lecture" : "pages de lecture" }) + "</span>" +
+      (nEx ? "<span>" + nEx + " " + P({ en: nEx === 1 ? "exercise at the end" : "exercises at the end", de: nEx === 1 ? "Übung am Ende" : "Übungen am Ende", fr: nEx === 1 ? "exercice à la fin" : "exercices à la fin" }) + "</span>" : "") +
+      (l.dauer ? "<span>" + P({ en: "about ", de: "ca. ", fr: "env. " }) + l.dauer + " min</span>" : "") + "</p>" +
+      "</header>" +
       '<div class="ak-steps" id="ak-steps" aria-hidden="true"></div>' +
       '<div class="ak-stage" id="ak-stage" tabindex="-1"></div>' +
       '<div class="ak-nav"><button type="button" class="btn btn-ghost" id="ak-prev">' + T("Zurück", "Back") + '</button><span class="mono muted small" id="ak-count"></span><button type="button" class="btn btn-primary" id="ak-next">' + T("Weiter", "Next") + "</button></div>" +
@@ -223,7 +230,7 @@
     $("#ak-prev").addEventListener("click", function () { if (player.i > 0) { player.i--; drawStep(); } });
     $("#ak-next").addEventListener("click", function () {
       if (!player.done[player.i]) { player.skipped = (player.skipped || 0) + 1; player.done[player.i] = "skip"; }
-      if (player.i < player.l.schritte.length - 1) { player.i++; player.max = Math.max(player.max, player.i); load().position[k.id + ":" + lid] = player.i; save(); drawStep(); }
+      if (player.i < player.seq.length - 1) { player.i++; player.max = Math.max(player.max, player.i); load().position[k.id + ":" + lid] = player.i; save(); drawStep(); }
       else finishLesson();
     });
     drawStep();
@@ -231,16 +238,27 @@
   }
 
   function drawStep() {
-    var p = player, steps = p.l.schritte, step = steps[p.i];
+    var p = player, steps = p.seq, step = steps[p.i];
     $("#ak-steps").innerHTML = steps.map(function (s, i) {
-      return '<span class="' + (p.done[i] === "skip" ? "is-skip" : i < p.i || p.done[i] ? "is-done" : "") + (i === p.i ? " is-current" : "") + '"></span>';
+      return '<span class="' + (s.typ === "lesen" ? "is-read " : "is-ex ") + (p.done[i] === "skip" ? "is-skip" : i < p.i || p.done[i] ? "is-done" : "") + (i === p.i ? " is-current" : "") + '"></span>';
     }).join("");
-    $("#ak-count").textContent = T("Schritt ", "Step ") + (p.i + 1) + T(" von ", " of ") + steps.length;
+    var nR = steps.filter(function (x) { return x.typ === "lesen"; }).length;
+    $("#ak-count").textContent = step.typ === "lesen"
+      ? P({ en: "Reading · page ", de: "Lesen · Seite ", fr: "Lecture · page " }) + (p.i + 1) + P({ en: " of ", de: " von ", fr: " sur " }) + nR
+      : P({ en: "Practice · exercise ", de: "Üben · Aufgabe ", fr: "Exercices · tâche " }) + (p.i - nR + 1) + P({ en: " of ", de: " von ", fr: " sur " }) + (steps.length - nR);
     $("#ak-prev").disabled = p.i === 0;
     var stage = $("#ak-stage");
     stage.innerHTML = "";
+    stage.classList.toggle("is-reading", step.typ === "lesen");
+    if (step.typ !== "lesen") {
+      var tag = document.createElement("p"); tag.className = "eyebrow rd-extag";
+      tag.textContent = P({ en: "Practice · exercise ", de: "Üben · Aufgabe ", fr: "Exercices · tâche " }) + (p.i - nR + 1) + P({ en: " of ", de: " von ", fr: " sur " }) + (steps.length - nR);
+      stage.appendChild(tag);
+    }
+    var holder = step.typ === "lesen" ? stage : stage.appendChild(document.createElement("div"));
+    holder.className += step.typ === "lesen" ? "" : " rd-ex";
     var r = RENDER[step.typ] || RENDER.text;
-    r(step, stage, function (firstTry) {
+    r(step, holder, function (firstTry) {
       if (p.done[p.i] !== true) {
         if (p.done[p.i] === "skip") p.skipped--;
         p.done[p.i] = true;
@@ -250,14 +268,20 @@
     }, p.done[p.i] === true);
     updateNext();
     stage.focus({ preventScroll: true });
-    var top = $(".ak-player"); if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: "start" });
+    var top = p.drawn && p.i > 0 ? $("#ak-steps") : $(".ak-player");
+    if (top && (p.drawn ? true : top.getBoundingClientRect().top < 0)) top.scrollIntoView({ block: "start" });
+    p.drawn = true;
   }
   function updateNext() {
-    var p = player, last = p.i === p.l.schritte.length - 1;
+    var p = player, last = p.i === p.seq.length - 1;
     var b = $("#ak-next");
     b.disabled = false;
     var open = p.done[p.i] !== true;
-    b.textContent = last ? (open ? T("Überspringen und abschließen", "Skip and finish") : T("Lektion abschließen", "Finish lesson")) : (open ? T("Überspringen", "Skip") : T("Weiter", "Next"));
+    var nxt = p.seq[p.i + 1], cur = p.seq[p.i];
+    b.textContent = last ? (open ? T("Überspringen und abschließen", "Skip and finish") : T("Lektion abschließen", "Finish lesson"))
+      : cur.typ === "lesen" && nxt.typ !== "lesen" ? P({ en: "Go to the exercises", de: "Zu den Übungen", fr: "Passer aux exercices" })
+      : cur.typ === "lesen" ? P({ en: "Next page", de: "Nächste Seite", fr: "Page suivante" })
+      : (open ? T("Überspringen", "Skip") : T("Weiter", "Next"));
     b.classList.toggle("btn-primary", !open);
     b.classList.toggle("btn-ghost", open);
   }
@@ -311,14 +335,91 @@
         if (opts.check()) { solved(tries === 1, false); }
         else {
           opts.markWrong && opts.markWrong();
-          feedback(stage, false, T("Prüfen Sie Ihre Auswahl und versuchen Sie es erneut.", "Check your answer and try again."));
-          if (!$('[data-a="reveal"]', actions)) actions.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn-ghost" data-a="reveal">' + T("Lösung anzeigen", "Show answer") + "</button>");
+          opts.reveal(); solved(false, true);
+          var fbw = $(".ak-fb", stage);
+          if (fbw) { fbw.className = "ak-fb is-bad"; var hh = $(".ak-fb-h", fbw); if (hh) hh.textContent = P({ en: "Not quite. You can simply continue.", de: "Nicht ganz. Es geht trotzdem weiter.", fr: "Pas tout à fait. Vous pouvez continuer." }); }
         }
       } else if (a.dataset.a === "reveal") { opts.reveal(); solved(false, true); }
     });
   }
 
+
+  /* ---------- Leseeinheit: erst lesen, dann üben ---------- */
+  function buildSeq(l) {
+    var pages = [], rest = [];
+    l.schritte.forEach(function (s, i) {
+      if (s.typ === "text") pages.push({ typ: "lesen", titel: s.titel, text: s.text, merke: [] });
+      else if (s.typ === "merke") {
+        if (pages.length) pages[pages.length - 1].merke.push(s);
+        else pages.push({ typ: "lesen", titel: "", text: "", merke: [s] });
+      } else { var c = Object.create(s); c.__orig = i; rest.push(c); }
+    });
+    pages.forEach(function (pg, i) { pg.n = i + 1; pg.of = pages.length; });
+    if (pages.length > 1) pages[pages.length - 1].all = pages.map(function (pg) { return pg.text; }).join("\n\n");
+    return pages.concat(rest);
+  }
+  function plain(t) { return String(t || "").replace(/\*\*?/g, ""); }
+  function timeline(text, min, max) {
+    var seen = {}, out = [];
+    var used = {};
+    plain(text).split(/\n+/).forEach(function (para) {
+      // Ordnungszahlen ("26. März"), Initialen ("Viktor E. Frankl") und Abkürzungen trennen keinen Satz
+      para = para.replace(/(^|[^\d])(\d{1,2})\.\s/g, "$1$2\u0001").replace(/(^|[\s(„"«])([A-ZÄÖÜ]|Dr|Prof|ca|bzw|vgl|z|u|cf|p|St|env)\.\s/g, "$1$2\u0001");
+      (para.match(/[^.!?…]+[.!?…]+["”“»«)]*|[^.!?…]+$/g) || []).forEach(function (sent) {
+        sent = sent.replace(/\u0001/g, ". ");
+        var m, re = /(^|[^\dA-Za-z])(1[89]\d\d|20[0-2]\d)(?![\dA-Za-z])/g;
+        while ((m = re.exec(sent))) {
+          var y = m[2]; if (seen[y]) continue; seen[y] = 1;
+          var t = sent.replace(/^\s*-\s+/, "").trim();
+          if (used[t]) continue; used[t] = 1;
+          if (t.length > 150) t = t.slice(0, 146).replace(/\s+\S*$/, "") + " …";
+          out.push({ y: y, t: t });
+        }
+      });
+    });
+    out.sort(function (a, b) { return a.y - b.y; });
+    return out.length >= (min || 3) ? out.slice(0, max || 8) : [];
+  }
+  function terms(text) {
+    var seen = {}, out = [], m, re = /\*\*(.+?)\*\*/g;
+    while ((m = re.exec(String(text || "")))) {
+      var w = m[1].trim(); if (w.length > 42 || seen[w.toLowerCase()]) continue;
+      seen[w.toLowerCase()] = 1; out.push(w);
+    }
+    return out.length >= 2 ? out.slice(0, 8) : [];
+  }
+  var ARTS = [
+    '<g fill="none" stroke-width="12" stroke-linecap="round" transform="rotate(-7.5 100 100)"><circle class="mk1 rd-draw" cx="100" cy="100" r="78" pathLength="100" stroke-dasharray="79 21"/><circle class="mk2 rd-draw" cx="100" cy="100" r="52" pathLength="100" stroke-dasharray="79 21"/><circle class="mk3 rd-draw" cx="100" cy="100" r="26" pathLength="100" stroke-dasharray="79 21"/></g><circle class="mk4 rd-pulse" cx="170" cy="30" r="11"/>',
+    '<path class="mk1 rd-draw" pathLength="100" stroke-dasharray="100" d="M20 170 C 60 170, 50 110, 90 110 S 120 50, 180 40" fill="none" stroke-width="10" stroke-linecap="round"/><circle class="mk2f" cx="20" cy="170" r="10"/><circle class="mk3f" cx="90" cy="110" r="10"/><circle class="mk4 rd-pulse" cx="180" cy="40" r="13"/>',
+    '<g fill="none" stroke-width="10" stroke-linecap="round"><ellipse class="mk1 rd-draw" pathLength="100" stroke-dasharray="100" cx="100" cy="148" rx="80" ry="26"/><ellipse class="mk2 rd-draw" pathLength="100" stroke-dasharray="100" cx="100" cy="104" rx="60" ry="20"/><ellipse class="mk3 rd-draw" pathLength="100" stroke-dasharray="100" cx="100" cy="64" rx="38" ry="13"/></g><circle class="mk4 rd-pulse" cx="100" cy="24" r="11"/>',
+    '<g fill="none" stroke-width="10" stroke-linecap="round"><path class="mk1 rd-draw" pathLength="100" stroke-dasharray="100" d="M20 150 A 80 80 0 0 1 180 150"/><path class="mk2 rd-draw" pathLength="100" stroke-dasharray="100" d="M48 150 A 52 52 0 0 1 152 150"/><path class="mk1 rd-draw" pathLength="100" stroke-dasharray="100" d="M8 168 H192"/></g><path class="mk3f" d="M76 150 A 24 24 0 0 1 124 150 Z"/><circle class="mk4 rd-pulse" cx="150" cy="44" r="11"/>',
+    '<g fill="none" stroke-width="6" stroke-linecap="round"><path class="mk1 rd-draw" pathLength="100" stroke-dasharray="100" d="M30 150 L80 90 L130 120 L170 50"/><path class="mk2 rd-draw" pathLength="100" stroke-dasharray="100" d="M80 90 L60 40 M130 120 L160 160"/></g><circle class="mk1f" cx="30" cy="150" r="11"/><circle class="mk2f" cx="80" cy="90" r="13"/><circle class="mk3f" cx="130" cy="120" r="11"/><circle class="mk2f" cx="60" cy="40" r="8"/><circle class="mk3f" cx="160" cy="160" r="8"/><circle class="mk4 rd-pulse" cx="170" cy="50" r="13"/>'
+  ];
+  function art(seedStr) { return '<svg class="rd-art" viewBox="0 0 200 200" aria-hidden="true">' + ARTS[hash(String(seedStr)) % ARTS.length] + "</svg>"; }
+  function readMinutes(text) { return Math.max(1, Math.round(plain(text).split(/\s+/).length / 190)); }
+
   var RENDER = {
+    lesen: function (s, st, done) {
+      var tl = timeline(s.text), kt = terms(s.text);
+      var no = (s.n < 10 ? "0" : "") + s.n;
+      var html = '<article class="rd">' +
+        '<header class="rd-head"><div class="rd-headtext"><span class="rd-no">' + no + '</span>' +
+        '<p class="eyebrow">' + P({ en: "Reading · page ", de: "Lesen · Seite ", fr: "Lecture · page " }) + s.n + P({ en: " of ", de: " von ", fr: " sur " }) + s.of + (s.text ? " · " + P({ en: "about ", de: "ca. ", fr: "env. " }) + readMinutes(s.text) + " min" : "") + "</p>" +
+        (s.titel ? "<h2>" + esc(s.titel) + "</h2>" : "") + "</div>" + art((s.titel || "") + s.n) + "</header>" +
+        (s.text ? '<div class="rd-body">' + fmt(s.text) + "</div>" : "");
+      if (tl.length) html += '<figure class="rd-time"><figcaption class="eyebrow">' + P({ en: "Timeline of this page", de: "Zeitleiste dieser Seite", fr: "Chronologie de cette page" }) + "</figcaption><ol>" +
+        tl.map(function (e, i) { return '<li style="--i:' + i + '"><b>' + e.y + "</b><span>" + esc(e.t) + "</span></li>"; }).join("") + "</ol></figure>";
+      s.merke.forEach(function (mk) {
+        html += '<figure class="rd-quote"><span class="eyebrow">' + T("Merke", "Key point") + "</span><blockquote>" + fmt(mk.text) + "</blockquote>" + (mk.quelle ? "<figcaption>" + esc(mk.quelle) + "</figcaption>" : "") + "</figure>";
+      });
+      var whole = s.all ? timeline(s.all, 4, 12) : [];
+      if (whole.length > tl.length) html += '<figure class="rd-time rd-recap"><figcaption class="eyebrow">' + P({ en: "The whole lesson at a glance", de: "Die ganze Lektion im Überblick", fr: "Toute la leçon en un coup d'œil" }) + "</figcaption><ol>" +
+        whole.map(function (e, i) { return '<li style="--i:' + i + '"><b>' + e.y + "</b><span>" + esc(e.t) + "</span></li>"; }).join("") + "</ol></figure>";
+      if (kt.length) html += '<div class="rd-terms"><p class="eyebrow">' + P({ en: "Key terms on this page", de: "Schlüsselbegriffe dieser Seite", fr: "Notions clés de cette page" }) + "</p><div>" +
+        kt.map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("") + "</div></div>";
+      st.innerHTML = html + "</article>";
+      done();
+    },
     text: function (s, st, done) {
       st.innerHTML = '<div class="ak-text">' + (s.titel ? "<h2>" + esc(s.titel) + "</h2>" : "") + fmt(s.text) + "</div>";
       done();
@@ -337,7 +438,7 @@
       done();
     },
     reflexion: function (s, st, done) {
-      var key = player.k.id + ":" + player.l.id + ":" + player.i;
+      var key = player.k.id + ":" + player.l.id + ":" + (player.seq[player.i].__orig != null ? player.seq[player.i].__orig : player.i);
       st.innerHTML = '<div class="ak-text"><span class="eyebrow">' + T("Reflexion", "Reflection") + "</span><h2>" + esc(s.frage) + "</h2>" + (s.hinweis ? '<div class="muted">' + fmt(s.hinweis) + "</div>" : "") + "</div>" +
         '<div class="field"><label for="ak-refl">' + T("Ihre Notizen (werden nur in Ihrem Browser gespeichert)", "Your notes (stored only in your browser)") + '</label><textarea id="ak-refl" rows="6"></textarea></div>';
       var ta = $("#ak-refl", st); ta.value = load().reflexion[key] || "";
