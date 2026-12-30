@@ -16,13 +16,6 @@
   --wide: 1180px;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #11171c; --surface: #172028; --ink: #e6ebee; --ink-soft: #a5b0b8;
-    --line: #2a3640; --accent: #7fb7c2; --accent-soft: #1c2e35; --brass: #c9a86a; --focus: #9fd0da;
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
   --paper: #11171c; --surface: #172028; --ink: #e6ebee; --ink-soft: #a5b0b8;
   --line: #2a3640; --accent: #7fb7c2; --accent-soft: #1c2e35; --brass: #c9a86a; --focus: #9fd0da;
@@ -237,7 +230,6 @@ form.apply { display: grid; gap: 18px; max-width: 760px; }
 .check input { margin-top: 5px; }
 .error { color: #a3352b; font-size: .9rem; }
 :root[data-theme="dark"] .error { color: #f0a097; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .error { color: #f0a097; } }
 .result { white-space: pre-wrap; font-family: var(--mono); font-size: .85rem; background: var(--paper); border: 1px solid var(--line); padding: 16px; border-radius: 3px; max-height: 360px; overflow: auto; }
 
 /* Fußzeile */
@@ -252,7 +244,6 @@ form.apply { display: grid; gap: 18px; max-width: 760px; }
 
 /* ===================== Online-Akademie ===================== */
 :root { --ok: #2f6b45; --ok-soft: #e4f0e7; --bad: #a3352b; --bad-soft: #f7e6e3; --info-soft: #eef2f3; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #8fd0a4; --ok-soft: #17301f; --bad: #f0a097; --bad-soft: #3a1d1a; --info-soft: #1b262d; } }
 :root[data-theme="dark"] { --ok: #8fd0a4; --ok-soft: #17301f; --bad: #f0a097; --bad-soft: #3a1d1a; --info-soft: #1b262d; }
 
 .nav a.nav-cta { color: var(--accent); font-weight: 600; }

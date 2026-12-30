@@ -7,17 +7,15 @@
 <meta name="description" content="Institute for Meaning-Centered Psychology: research, teaching and professional training in logotherapy and contemporary psychotherapy, with a scholarly journal, an encyclopedia and certificate courses. In English, German and French.">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/redesign.css">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
 <body>
 <!--BODY-START-->
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#start" data-nav="start" aria-label="Institut für Sinnzentrierte Psychologie, Startseite">
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <line x1="20" y1="2" x2="20" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
-        <circle cx="20" cy="4" r="2.2" fill="var(--brass)"/>
-      </svg>
+      <svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-7.5 92 108)"><circle class="mk1" cx="92" cy="108" r="66" stroke-dasharray="328.3 86.4"/><circle class="mk2" cx="92" cy="108" r="44" stroke-dasharray="218.9 57.6"/><circle class="mk3" cx="92" cy="108" r="22" stroke-dasharray="109.4 28.8"/></g><circle class="mk4" cx="158" cy="42" r="12.5"/></svg>
       <span class="brand-name"><span data-lang="de">Institut für Sinnzentrierte Psychologie</span><span data-lang="en">Institute for Meaning-Centered Psychology</span><span data-lang="fr">Institut de psychologie centrée sur le sens</span><small><span data-lang="de">Logotherapie · Psychotherapieforschung · Weiterbildung</span><span data-lang="en">Logotherapy · Psychotherapy Research · Professional Training</span><span data-lang="fr">Logothérapie · Recherche en psychothérapie · Formation professionnelle</span></small></span>
     </a>
     <div class="lang-switch" role="group" aria-label="Language / Sprache / Langue"><button type="button" data-setlang="en" aria-pressed="true" lang="en" title="English">EN</button><button type="button" data-setlang="de" aria-pressed="false" lang="de" title="Deutsch">DE</button><button type="button" data-setlang="fr" aria-pressed="false" lang="fr" title="Français">FR</button></div>
@@ -38,72 +36,115 @@
 
 <!-- ============ START ============ -->
 <section class="view" id="view-start" data-view="start">
-  <div class="wrap">
-    <div class="hero">
-      <div class="hero-text">
-        <p class="eyebrow"><span data-lang="de">Forschung · Lehre · Weiterbildung</span><span data-lang="en">Research · Teaching · Training</span><span data-lang="fr">Recherche · Enseignement · Formation</span></p>
-        <h1 data-lang="de">Die Frage nach dem <em>Sinn</em> gehört in die wissenschaftliche Psychologie.</h1><h1 data-lang="en">The question of <em>meaning</em> belongs in scientific psychology.</h1>
-<h1 data-lang="fr">La question du <em>sens</em> a sa place dans la psychologie scientifique.</h1>
-        <p class="lead" data-lang="de">Das Institut für Sinnzentrierte Psychologie verbindet die Logotherapie Viktor E. Frankls mit dem Erkenntnisstand der heutigen Psychotherapieforschung. Wir forschen, publizieren und bilden aus.</p><p class="lead" data-lang="en">The Institute for Meaning-Centered Psychology connects Viktor E. Frankl's logotherapy with current psychotherapy research. We conduct research, publish and teach.</p>
-<p class="lead" data-lang="fr">L'Institut de psychologie centrée sur le sens relie la logothérapie de Viktor E. Frankl à la recherche actuelle en psychothérapie. Nous menons des recherches, publions et enseignons.</p>
+
+  <div class="hx-hero">
+    <div class="wrap hx-hero-in">
+      <div class="hx-text">
+        <p class="eyebrow"><span data-lang="en">Research · Teaching · Training</span><span data-lang="de">Forschung · Lehre · Weiterbildung</span><span data-lang="fr">Recherche · Enseignement · Formation</span></p>
+        <h1><span data-lang="en">The question of <em>meaning</em> belongs in scientific psychology.</span><span data-lang="de">Die Frage nach dem <em>Sinn</em> gehört in die wissenschaftliche Psychologie.</span><span data-lang="fr">La question du <em>sens</em> a sa place dans la psychologie scientifique.</span></h1>
+        <p class="lead"><span data-lang="en">The Institute for Meaning-Centered Psychology connects Viktor E. Frankl's logotherapy with current psychotherapy research. We conduct research, publish and teach.</span><span data-lang="de">Das Institut für Sinnzentrierte Psychologie verbindet die Logotherapie Viktor E. Frankls mit dem Erkenntnisstand der heutigen Psychotherapieforschung. Wir forschen, publizieren und bilden aus.</span><span data-lang="fr">L'Institut de psychologie centrée sur le sens relie la logothérapie de Viktor E. Frankl à la recherche actuelle en psychothérapie. Nous menons des recherches, publions et enseignons.</span></p>
         <div class="actions">
-          <a class="btn btn-primary" href="#weiterbildung"><span data-lang="de">Zertifikatskurse</span><span data-lang="en">Certificate courses</span><span data-lang="fr">Formations certifiantes</span></a>
-          <a class="btn btn-ghost" href="#journal"><span data-lang="de">Zur Zeitschrift</span><span data-lang="en">Read the journal</span><span data-lang="fr">Lire la revue</span></a>
+          <a class="btn btn-primary" href="#weiterbildung"><span data-lang="en">Explore the free courses</span><span data-lang="de">Kostenlose Kurse entdecken</span><span data-lang="fr">Découvrir les cours gratuits</span></a>
+          <a class="btn btn-ghost" href="#journal"><span data-lang="en">Read the journal</span><span data-lang="de">Zur Zeitschrift</span><span data-lang="fr">Lire la revue</span></a>
         </div>
       </div>
-      <figure class="hero-quote">
-        <blockquote data-lang="de">„Wer ein Warum zum Leben hat, erträgt fast jedes Wie.“</blockquote><blockquote data-lang="en">“He who has a why to live for can bear almost any how.”</blockquote>
-<blockquote data-lang="fr">« Celui qui a un pourquoi qui lui tient lieu de but peut vivre avec n'importe quel comment. »</blockquote>
-        <cite><span data-lang="de">Friedrich Nietzsche, von Viktor E. Frankl in seinem Bericht über die Konzentrationslager als Leitsatz zitiert</span><span data-lang="en">Friedrich Nietzsche, quoted by Viktor E. Frankl as a guiding principle in his account of the concentration camps</span><span data-lang="fr">Friedrich Nietzsche, cité par Viktor E. Frankl comme principe directeur dans son récit des camps de concentration</span></cite>
-      </figure>
-    </div>
-
-    <div class="section">
-      <div class="section-head">
-        <p class="eyebrow"><span data-lang="de">Arbeitsschwerpunkte</span><span data-lang="en">Areas of work</span><span data-lang="fr">Domaines d'activité</span></p>
-        <h2><span data-lang="de">Drei Aufgaben, ein Gegenstand</span><span data-lang="en">Three tasks, one subject</span><span data-lang="fr">Trois missions, un seul objet</span></h2>
-      </div>
-      <div class="pillars">
-        <div class="pillar">
-          <span class="num">I</span>
-          <h3><span data-lang="de">Logotherapie und Existenzanalyse</span><span data-lang="en">Logotherapy and existential analysis</span><span data-lang="fr">Logothérapie et analyse existentielle</span></h3>
-          <p class="muted"><span data-lang="de">Systematische Darstellung, begriffliche Klärung und empirische Prüfung der sinnzentrierten Psychotherapie in der Tradition Frankls.</span><span data-lang="en">Systematic presentation, conceptual clarification and empirical testing of meaning-centered psychotherapy in Frankl's tradition.</span><span data-lang="fr">Présentation systématique, clarification conceptuelle et mise à l'épreuve empirique de la psychothérapie centrée sur le sens dans la tradition de Frankl.</span></p>
-          <a href="#logotherapie"><span data-lang="de">Grundlagen der Logotherapie</span><span data-lang="en">Foundations of logotherapy</span><span data-lang="fr">Fondements de la logothérapie</span></a>
+      <div class="hx-orbbox">
+        <div class="hx-orb" id="hx-orb" aria-hidden="true">
+          <div class="hx-orb-in">
+            <div class="hx-tilt t1"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="mk1" cx="100" cy="100" r="80" fill="none" stroke-width="13" stroke-linecap="round" stroke-dasharray="397.9 104.7"/></svg></div>
+            <div class="hx-tilt t2"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="mk2" cx="100" cy="100" r="56" fill="none" stroke-width="13" stroke-linecap="round" stroke-dasharray="278.6 73.3"/></svg></div>
+            <div class="hx-tilt t3"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="mk3" cx="100" cy="100" r="32" fill="none" stroke-width="13" stroke-linecap="round" stroke-dasharray="159.2 41.9"/></svg></div>
+          </div>
+          <div class="hx-orb-dot"></div>
         </div>
-        <div class="pillar">
-          <span class="num">II</span>
-          <h3><span data-lang="de">Vergleichende Psychotherapieforschung</span><span data-lang="en">Comparative psychotherapy research</span><span data-lang="fr">Recherche comparative en psychothérapie</span></h3>
-          <p class="muted"><span data-lang="de">Einordnung sinnzentrierter Ansätze neben Verhaltenstherapie, psychodynamischen, systemischen und humanistischen Verfahren.</span><span data-lang="en">Positioning meaning-centered approaches alongside behavioral, psychodynamic, systemic and humanistic therapies.</span><span data-lang="fr">Situer les approches centrées sur le sens par rapport aux thérapies comportementales, psychodynamiques, systémiques et humanistes.</span></p>
-          <a href="#verfahren"><span data-lang="de">Übersicht der Therapieverfahren</span><span data-lang="en">Overview of therapies</span><span data-lang="fr">Panorama des thérapies</span></a>
-        </div>
-        <div class="pillar">
-          <span class="num">III</span>
-          <h3><span data-lang="de">Weiterbildung und Qualifizierung</span><span data-lang="en">Professional training</span><span data-lang="fr">Formation professionnelle</span></h3>
-          <p class="muted"><span data-lang="de">Interaktive Online-Zertifikatskurse in Logotherapeutischer Beratung und Psychologischer Beratung mit Fallarbeit, Gesprächssimulationen und Abschlussprüfung.</span><span data-lang="en">Interactive online certificate courses in logotherapeutic counseling and psychological counseling, with case work, conversation simulations and a final examination.</span><span data-lang="fr">Formations certifiantes interactives en ligne en accompagnement logothérapeutique et en conseil psychologique, avec travail sur des cas, simulations d'entretien et examen final.</span></p>
-          <a href="#weiterbildung"><span data-lang="de">Zu den Kursen</span><span data-lang="en">View courses</span><span data-lang="fr">Voir les cours</span></a>
-        </div>
+        <p class="hx-cap"><span data-lang="en">Body, psyche and spirit, and the meaning that lies beyond them.</span><span data-lang="de">Körper, Psyche und Geist, und der Sinn, der über sie hinausweist.</span><span data-lang="fr">Le corps, le psychisme et l'esprit, et le sens qui se trouve au-delà.</span></p>
       </div>
     </div>
+  </div>
 
-    <div class="section">
-      <div class="split">
-        <div class="panel">
-          <p class="eyebrow"><span data-lang="de">Aktuelles Heft</span><span data-lang="en">Current issue</span><span data-lang="fr">Numéro actuel</span></p>
-          <h3 id="home-issue-title">Zeitschrift für Sinnzentrierte Psychologie</h3>
+  <div class="hx-quote">
+    <div class="wrap">
+      <div class="hx-rule"></div>
+      <blockquote class="hx-q" data-lang="en">He who has a why to live for can bear almost any how.</blockquote>
+      <blockquote class="hx-q" data-lang="de">Wer ein Warum zum Leben hat, erträgt fast jedes Wie.</blockquote>
+      <blockquote class="hx-q" data-lang="fr">Celui qui a un pourquoi pour vivre peut supporter presque n'importe quel comment.</blockquote>
+      <p class="hx-src"><span data-lang="en">Friedrich Nietzsche, quoted by Viktor E. Frankl as a guiding principle in his account of the concentration camps</span><span data-lang="de">Friedrich Nietzsche, von Viktor E. Frankl in seinem Bericht über die Konzentrationslager als Leitsatz zitiert</span><span data-lang="fr">Friedrich Nietzsche, cité par Viktor E. Frankl comme principe directeur dans son récit des camps de concentration</span></p>
+    </div>
+  </div>
+
+  <div class="hx-pin" id="hx-pin">
+    <div class="wrap hx-pin-in">
+      <div class="hx-stack-col">
+        <div class="hx-stack" id="hx-stack" aria-hidden="true">
+          <div class="hx-sring" data-k="0" style="--o:1"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="mk1" cx="100" cy="100" r="90" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="447.7 117.8"/></svg></div>
+          <div class="hx-sring" data-k="1" style="--o:0"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="mk2" cx="100" cy="100" r="62" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="308.4 81.2"/></svg></div>
+          <div class="hx-sring" data-k="2" style="--o:-1"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="mk3" cx="100" cy="100" r="34" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="169.1 44.5"/></svg></div>
+          <div class="hx-sdot" data-k="3"></div>
+        </div>
+      </div>
+      <div class="hx-pin-text">
+        <p class="eyebrow"><span data-lang="en">Frankl's image of the person</span><span data-lang="de">Frankls Menschenbild</span><span data-lang="fr">L'image de la personne selon Frankl</span></p>
+        <h2><span data-lang="en">Three dimensions, and one point beyond them</span><span data-lang="de">Drei Dimensionen und ein Punkt jenseits davon</span><span data-lang="fr">Trois dimensions, et un point au-delà</span></h2>
+        <ol class="hx-steps">
+          <li class="hx-step" data-k="0"><i class="b1"></i><div><h3><span data-lang="en">Body</span><span data-lang="de">Körper</span><span data-lang="fr">Corps</span></h3><p><span data-lang="en">The biological ground: physiology, health and the limits we live within.</span><span data-lang="de">Die biologische Grundlage: Physiologie, Gesundheit und die Grenzen, in denen wir leben.</span><span data-lang="fr">Le socle biologique : la physiologie, la santé et les limites dans lesquelles nous vivons.</span></p></div></li>
+          <li class="hx-step" data-k="1"><i class="b2"></i><div><h3><span data-lang="en">Psyche</span><span data-lang="de">Psyche</span><span data-lang="fr">Psychisme</span></h3><p><span data-lang="en">Emotion, drive, learning and habit: what classical psychology describes.</span><span data-lang="de">Emotion, Antrieb, Lernen und Gewohnheit: das, was die klassische Psychologie beschreibt.</span><span data-lang="fr">Émotion, pulsion, apprentissage et habitude : ce que décrit la psychologie classique.</span></p></div></li>
+          <li class="hx-step" data-k="2"><i class="b3"></i><div><h3><span data-lang="en">Spirit</span><span data-lang="de">Geist</span><span data-lang="fr">Esprit</span></h3><p><span data-lang="en">The specifically human dimension: freedom, responsibility and the capacity to take a stand.</span><span data-lang="de">Die spezifisch menschliche Dimension: Freiheit, Verantwortung und die Fähigkeit, Stellung zu nehmen.</span><span data-lang="fr">La dimension proprement humaine : la liberté, la responsabilité et la capacité de prendre position.</span></p></div></li>
+          <li class="hx-step" data-k="3"><i class="b4"></i><div><h3><span data-lang="en">Meaning</span><span data-lang="de">Sinn</span><span data-lang="fr">Sens</span></h3><p><span data-lang="en">Not inside the person but ahead of them: a task, another person, a stance toward what cannot be changed.</span><span data-lang="de">Nicht im Menschen, sondern vor ihm: eine Aufgabe, ein anderer Mensch, eine Haltung zu dem, was sich nicht ändern lässt.</span><span data-lang="fr">Non pas dans la personne, mais devant elle : une tâche, un autre être humain, une attitude face à ce qui ne peut être changé.</span></p></div></li>
+        </ol>
+        <a class="hx-more" href="#logotherapie"><span data-lang="en">Foundations of logotherapy</span><span data-lang="de">Grundlagen der Logotherapie</span><span data-lang="fr">Fondements de la logothérapie</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hx-areas">
+    <div class="wrap">
+      <p class="eyebrow"><span data-lang="en">Areas of work</span><span data-lang="de">Arbeitsschwerpunkte</span><span data-lang="fr">Domaines d'activité</span></p>
+      <h2><span data-lang="en">Three tasks, one subject</span><span data-lang="de">Drei Aufgaben, ein Gegenstand</span><span data-lang="fr">Trois missions, un seul objet</span></h2>
+      <div class="hx-grid">
+        <a class="hx-card c1" href="#logotherapie"><span class="hx-num">I</span><h3><span data-lang="en">Logotherapy and existential analysis</span><span data-lang="de">Logotherapie und Existenzanalyse</span><span data-lang="fr">Logothérapie et analyse existentielle</span></h3><p><span data-lang="en">Systematic presentation, conceptual clarification and empirical testing of meaning-centered psychotherapy in Frankl's tradition.</span><span data-lang="de">Systematische Darstellung, begriffliche Klärung und empirische Prüfung der sinnzentrierten Psychotherapie in der Tradition Frankls.</span><span data-lang="fr">Présentation systématique, clarification conceptuelle et mise à l'épreuve empirique de la psychothérapie centrée sur le sens dans la tradition de Frankl.</span></p><span class="hx-go"><span data-lang="en">Foundations of logotherapy</span><span data-lang="de">Grundlagen der Logotherapie</span><span data-lang="fr">Fondements de la logothérapie</span></span></a>
+        <a class="hx-card c2" href="#verfahren"><span class="hx-num">II</span><h3><span data-lang="en">Comparative psychotherapy research</span><span data-lang="de">Vergleichende Psychotherapieforschung</span><span data-lang="fr">Recherche comparative en psychothérapie</span></h3><p><span data-lang="en">Positioning meaning-centered approaches alongside behavioral, psychodynamic, systemic and humanistic therapies.</span><span data-lang="de">Einordnung sinnzentrierter Ansätze neben Verhaltenstherapie, psychodynamischen, systemischen und humanistischen Verfahren.</span><span data-lang="fr">Situer les approches centrées sur le sens par rapport aux thérapies comportementales, psychodynamiques, systémiques et humanistes.</span></p><span class="hx-go"><span data-lang="en">Overview of therapies</span><span data-lang="de">Übersicht der Therapieverfahren</span><span data-lang="fr">Panorama des thérapies</span></span></a>
+        <a class="hx-card c3" href="#weiterbildung"><span class="hx-num">III</span><h3><span data-lang="en">Professional training</span><span data-lang="de">Weiterbildung und Qualifizierung</span><span data-lang="fr">Formation professionnelle</span></h3><p><span data-lang="en">Interactive online certificate courses in logotherapeutic counseling and psychological counseling, with case work, conversation simulations and a final examination.</span><span data-lang="de">Interaktive Online-Zertifikatskurse in Logotherapeutischer Beratung und Psychologischer Beratung mit Fallarbeit, Gesprächssimulationen und Abschlussprüfung.</span><span data-lang="fr">Formations certifiantes interactives en ligne en accompagnement logothérapeutique et en conseil psychologique, avec travail sur des cas, simulations d'entretien et examen final.</span></p><span class="hx-go"><span data-lang="en">View courses</span><span data-lang="de">Zu den Kursen</span><span data-lang="fr">Voir les cours</span></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hx-know">
+    <div class="wrap hx-know-grid">
+      <div class="hx-journal">
+        <div class="hx-journal-text">
+          <p class="eyebrow"><span data-lang="en">Current issue</span><span data-lang="de">Aktuelles Heft</span><span data-lang="fr">Numéro actuel</span></p>
+          <h3 id="home-issue-title">Journal of Meaning-Centered Psychology</h3>
           <ul class="toc-list" id="home-issue-list"></ul>
-          <a href="#journal"><span data-lang="de">Alle Ausgaben und Beiträge</span><span data-lang="en">All issues and articles</span><span data-lang="fr">Tous les numéros et articles</span></a>
+          <a class="hx-more" href="#journal"><span data-lang="en">All issues and articles</span><span data-lang="de">Alle Ausgaben und Beiträge</span><span data-lang="fr">Tous les numéros et articles</span></a>
         </div>
-        <div class="panel panel-accent">
-          <p class="eyebrow"><span data-lang="de">Fachlexikon</span><span data-lang="en">Encyclopedia</span><span data-lang="fr">Encyclopédie</span></p>
-          <h3><span data-lang="de">Begriffe nachschlagen</span><span data-lang="en">Look up a term</span><span data-lang="fr">Rechercher un terme</span></h3>
-          <form class="search" id="home-search" role="search">
-            <label for="home-q" class="small" hidden>Lexikon durchsuchen</label>
-            <input id="home-q" type="search" data-ph-de="z. B. Paradoxe Intention, Schemamodi, Resilienz" data-ph-en="e.g. paradoxical intention, schema modes, resilience" data-ph-fr="p. ex. intention paradoxale, modes de schémas, résilience" placeholder="z. B. Paradoxe Intention, Schemamodi, Resilienz" autocomplete="off">
-          </form>
-          <div id="home-term" class="lex-entry"></div>
-          <p class="small muted" id="home-lex-count"></p>
-        </div>
+        <div class="hx-cover" aria-hidden="true"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-7.5 92 108)"><circle class="mk1" cx="92" cy="108" r="66" stroke-dasharray="328.3 86.4"/><circle class="mk2" cx="92" cy="108" r="44" stroke-dasharray="218.9 57.6"/><circle class="mk3" cx="92" cy="108" r="22" stroke-dasharray="109.4 28.8"/></g><circle class="mk4" cx="158" cy="42" r="12.5"/></svg><b><span data-lang="en">Journal of Meaning-Centered Psychology</span><span data-lang="de">Zeitschrift für Sinnzentrierte Psychologie</span><span data-lang="fr">Revue de psychologie centrée sur le sens</span></b></div>
       </div>
+      <div class="hx-lex">
+        <p class="eyebrow"><span data-lang="en">Encyclopedia</span><span data-lang="de">Fachlexikon</span><span data-lang="fr">Encyclopédie</span></p>
+        <h3><span data-lang="en">Look up a term</span><span data-lang="de">Begriffe nachschlagen</span><span data-lang="fr">Rechercher un terme</span></h3>
+        <form class="search" id="home-search" role="search">
+          <label for="home-q" class="small" hidden>Search the encyclopedia</label>
+          <input id="home-q" type="search" data-ph-de="z. B. Paradoxe Intention, Schemamodi, Resilienz" data-ph-en="e.g. paradoxical intention, schema modes, resilience" data-ph-fr="p. ex. intention paradoxale, modes de schémas, résilience" placeholder="e.g. paradoxical intention, schema modes, resilience" autocomplete="off">
+        </form>
+        <div id="home-term" class="lex-entry"></div>
+        <p class="small" id="home-lex-count"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hx-courses">
+    <div class="wrap">
+      <p class="eyebrow"><span data-lang="en">Certificate courses</span><span data-lang="de">Zertifikatskurse</span><span data-lang="fr">Cours certifiants</span></p>
+      <h2><span data-lang="en">Learn it properly. Pay nothing.</span><span data-lang="de">Gründlich lernen. Nichts bezahlen.</span><span data-lang="fr">Apprendre sérieusement. Sans rien payer.</span></h2>
+      <p class="lead"><span data-lang="en">Every course is open to everyone, runs online and ends with a certificate.</span><span data-lang="de">Jeder Kurs steht allen offen, läuft online und endet mit einem Zertifikat.</span><span data-lang="fr">Chaque cours est ouvert à tous, se déroule en ligne et se termine par un certificat.</span></p>
+      <div class="hx-sgrid">
+        <div class="hx-s s1"><span class="hx-sn">01</span><h3><span data-lang="en">Choose a course</span><span data-lang="de">Kurs wählen</span><span data-lang="fr">Choisir un cours</span></h3><p><span data-lang="en">Pick the topic that fits your work or your curiosity.</span><span data-lang="de">Such dir das Thema aus, das zu deiner Arbeit oder deiner Neugier passt.</span><span data-lang="fr">Choisissez le thème qui correspond à votre travail ou à votre curiosité.</span></p></div>
+        <div class="hx-s s2"><span class="hx-sn">02</span><h3><span data-lang="en">Work through the lessons</span><span data-lang="de">Lektionen bearbeiten</span><span data-lang="fr">Suivre les leçons</span></h3><p><span data-lang="en">Learn at your own pace, lesson by lesson.</span><span data-lang="de">Lerne in deinem eigenen Tempo, Lektion für Lektion.</span><span data-lang="fr">Apprenez à votre rythme, leçon après leçon.</span></p></div>
+        <div class="hx-s s3"><span class="hx-sn">03</span><h3><span data-lang="en">Take the exam</span><span data-lang="de">Prüfung ablegen</span><span data-lang="fr">Passer l'examen</span></h3><p><span data-lang="en">A final test shows what you have understood.</span><span data-lang="de">Ein Abschlusstest zeigt, was du verstanden hast.</span><span data-lang="fr">Un test final montre ce que vous avez compris.</span></p></div>
+        <div class="hx-s s4"><span class="hx-sn">04</span><h3><span data-lang="en">Receive your certificate</span><span data-lang="de">Zertifikat erhalten</span><span data-lang="fr">Recevoir le certificat</span></h3><p><span data-lang="en">Pass, and the certificate is yours.</span><span data-lang="de">Bestanden, und das Zertifikat gehört dir.</span><span data-lang="fr">Une fois l'examen réussi, le certificat est à vous.</span></p></div>
+      </div>
+      <div class="hx-facts"><span><span data-lang="en">Free of charge</span><span data-lang="de">Kostenlos</span><span data-lang="fr">Gratuit</span></span><span><span data-lang="en">No registration</span><span data-lang="de">Ohne Registrierung</span><span data-lang="fr">Sans inscription</span></span><span><span data-lang="en">Pass mark 70 %</span><span data-lang="de">Bestehensgrenze 70 %</span><span data-lang="fr">Seuil de réussite 70 %</span></span><span><span data-lang="en">Unlimited retakes</span><span data-lang="de">Beliebig oft wiederholbar</span><span data-lang="fr">Tentatives illimitées</span></span></div>
+      <a class="btn btn-primary" href="#weiterbildung"><span data-lang="en">See all courses</span><span data-lang="de">Alle Kurse ansehen</span><span data-lang="fr">Voir tous les cours</span></a>
     </div>
   </div>
 </section>
@@ -728,7 +769,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <p class="brand-name" style="margin-bottom:10px"><span data-lang="de">Institut für Sinnzentrierte Psychologie</span><span data-lang="en">Institute for Meaning-Centered Psychology</span><span data-lang="fr">Institut de psychologie centrée sur le sens</span></p>
+      <p class="brand-name foot-brand" style="margin-bottom:10px"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-7.5 92 108)"><circle class="mk1" cx="92" cy="108" r="66" stroke-dasharray="328.3 86.4"/><circle class="mk2" cx="92" cy="108" r="44" stroke-dasharray="218.9 57.6"/><circle class="mk3" cx="92" cy="108" r="22" stroke-dasharray="109.4 28.8"/></g><circle class="mk4" cx="158" cy="42" r="12.5"/></svg><span data-lang="de">Institut für Sinnzentrierte Psychologie</span><span data-lang="en">Institute for Meaning-Centered Psychology</span><span data-lang="fr">Institut de psychologie centrée sur le sens</span></p>
       <p class="muted small"><span data-lang="de">Forschung, Lehre und Weiterbildung in Logotherapie und Psychotherapiewissenschaft.</span><span data-lang="en">Research, teaching and training in logotherapy and psychotherapy science.</span><span data-lang="fr">Recherche, enseignement et formation en logothérapie et en science de la psychothérapie.</span></p>
       <p class="small" style="margin-top:12px"><span data-lang="de">Geschäftsstelle</span><span data-lang="en">Office</span><span data-lang="fr">Secrétariat</span>: <span class="mono" id="footer-mail"></span></p>
       <p class="ai-note" style="margin-top:12px" data-lang="en">All content on this website, including the journal articles, the encyclopedia and the course materials, was written with the assistance of generative AI and reviewed by the Institute. English is the original language; the German and French versions are translations.</p>
@@ -795,6 +836,7 @@
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script src="js/akademie.js"></script>
+<script src="js/motion.js"></script>
 <!--BODY-END-->
 </body>
 </html>

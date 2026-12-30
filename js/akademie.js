@@ -711,14 +711,15 @@
 
     x.textAlign = "center"; x.textBaseline = "alphabetic";
     // Logo
-    function logo(cx, cy, s, col) {
-      x.save(); x.translate(cx, cy); x.scale(s, s);
-      x.strokeStyle = col; x.lineWidth = 1.4; x.beginPath(); x.arc(0, 4, 13, 0, Math.PI * 2); x.stroke();
-      x.strokeStyle = PETROL; x.lineWidth = 1.8; x.beginPath(); x.moveTo(0, -18); x.lineTo(0, 17); x.stroke();
-      x.fillStyle = BRASS; x.beginPath(); x.arc(0, -16, 2.2, 0, Math.PI * 2); x.fill();
+    function logo(cx, cy, s, cols) {
+      // Institutszeichen: drei offene Ringe und ein Punkt jenseits davon
+      x.save(); x.translate(cx, cy); x.scale(s, s); x.lineCap = "round"; x.lineWidth = 2.9;
+      var a = -Math.PI / 4, g = 0.654;
+      [14, 9.3, 4.7].forEach(function (r, i) { x.strokeStyle = cols[i]; x.beginPath(); x.arc(-2, 3, r, a + g, a - g + Math.PI * 2); x.stroke(); });
+      x.fillStyle = cols[3]; x.beginPath(); x.arc(-2 + 13.8, 3 - 13.8, 2.7, 0, Math.PI * 2); x.fill();
       x.restore();
     }
-    logo(W / 2, 360, 5.2, INK);
+    logo(W / 2, 360, 5.2, ["#0F5C63", "#6B4FA0", "#E5A23A", "#E8743B"]);
     function spaced(text, cx, y, font, color, spacing) {
       x.font = font; x.fillStyle = color;
       var chars = text.split(""), widths = chars.map(function (ch) { return x.measureText(ch).width; });
@@ -797,11 +798,7 @@
       x.save(); x.translate(sx, sy); x.rotate(-Math.PI / 2 + ci * step); x.translate(0, -(sr - 56)); x.fillText(ring[ci], 0, 0); x.restore();
     }
     x.restore();
-    x.save(); x.translate(sx, sy); x.scale(2.6, 2.6);
-    x.strokeStyle = "#fbf3df"; x.lineWidth = 1.4; x.beginPath(); x.arc(0, 4, 13, 0, Math.PI * 2); x.stroke();
-    x.lineWidth = 1.8; x.beginPath(); x.moveTo(0, -18); x.lineTo(0, 17); x.stroke();
-    x.fillStyle = "#fbf3df"; x.beginPath(); x.arc(0, -16, 2.2, 0, Math.PI * 2); x.fill();
-    x.restore();
+    logo(sx, sy, 2.6, ["#fbf3df", "#fbf3df", "#fbf3df", "#fbf3df"]);
 
     // Unterschriftszeilen
     function sig(cx, label, value) {

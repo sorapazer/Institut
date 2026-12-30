@@ -568,7 +568,7 @@
     if (stored) document.documentElement.setAttribute("data-theme", stored);
     function isDark() {
       var t = document.documentElement.getAttribute("data-theme");
-      return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return t === "dark"; // helle Darstellung ist Standard, dunkel nur auf Wunsch
     }
     themeLabel = function () { btn.textContent = isDark() ? T("Helle Darstellung", "Light mode") : T("Dunkle Darstellung", "Dark mode"); };
     btn.addEventListener("click", function () {

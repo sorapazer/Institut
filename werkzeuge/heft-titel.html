@@ -70,7 +70,7 @@
   function e(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var first = String(arts[0].seiten).split(/[–-]/)[0], lastS = String(arts[arts.length - 1].seiten).split(/[–-]/).pop();
   var schwer = JL && JL.ausgaben && JL.ausgaben[iss.id] ? JL.ausgaben[iss.id].schwerpunkt : iss.schwerpunkt;
-  var logo = '<svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="24" r="13" fill="none" stroke="#f4f1e8" stroke-width="1.6"/><line x1="20" y1="2" x2="20" y2="37" stroke="#e2c98f" stroke-width="2"/><circle cx="20" cy="4" r="2.4" fill="#e2c98f"/></svg>';
+  var logo = '<svg width="34" height="34" viewBox="0 0 200 200"><g fill="none" stroke-width="15" stroke-linecap="round" transform="rotate(-7.5 92 108)"><circle cx="92" cy="108" r="66" stroke="#4FB3BA" stroke-dasharray="328.3 86.4"/><circle cx="92" cy="108" r="44" stroke="#A58BE0" stroke-dasharray="218.9 57.6"/><circle cx="92" cy="108" r="22" stroke="#F2B855" stroke-dasharray="109.4 28.8"/></g><circle cx="158" cy="42" r="13" fill="#F5955F"/></svg>';
   document.documentElement.lang = L;
   var h = '<section class="cover"><canvas id="g" width="1240" height="1754"></canvas>' +
     '<div class="pub">' + logo + S.inst + "</div>" +
