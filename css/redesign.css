@@ -62,7 +62,7 @@ main { padding-block: 0 0; }
 .view:not(#view-start) { padding-bottom: 80px; }
 .page-head { position: relative; padding-block: clamp(48px, 7vw, 92px) clamp(32px, 4vw, 52px); margin-bottom: 48px; gap: 18px; }
 .page-head::after { content: ""; position: absolute; right: 0; top: 50%; width: min(240px, 26vw); aspect-ratio: 1; transform: translateY(-50%); opacity: .2; pointer-events: none;
-  background: url("../logo.svg") center / contain no-repeat; }
+  background: url("../logo.svg?v=2") center / contain no-repeat; }
 .page-head > * { position: relative; z-index: 1; max-width: 46rem; }
 @media (max-width: 760px) { .page-head::after { display: none; } }
 .journal-mast { border-radius: var(--radius); }
@@ -240,7 +240,7 @@ th { background: var(--accent-soft); color: var(--ink); }
 /* Zeitschrift */
 .issue { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(18px, 3vw, 30px); margin-bottom: 22px; grid-template-columns: 230px minmax(0, 1fr); }
 .issue-meta { background: var(--deep); color: #fff; border-radius: 16px; padding: 24px 22px; align-self: start; gap: 8px; }
-.issue-meta::before { content: ""; width: 44px; height: 44px; margin-bottom: 10px; background: url("../logo-light.svg") center / contain no-repeat; }
+.issue-meta::before { content: ""; width: 44px; height: 44px; margin-bottom: 10px; background: url("../logo-light.svg?v=2") center / contain no-repeat; }
 .issue-meta .muted { color: #BFD9DB; }
 .issue-meta .pdf-link { color: #fff; border-color: rgba(255, 255, 255, .45); margin-top: 12px; }
 .issue-meta .pdf-link:hover { background: #fff; color: #0F3F46; }
